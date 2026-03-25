@@ -450,7 +450,7 @@
       <div class="field-grid cols-3">
         <div class="field">
           <label>Target Purchase Price <span class="req">*</span></label>
-          <input type="text" name="home_price" placeholder="e.g. $700,000">
+          <input type="text" name="home_price" placeholder="e.g. $350,000">
         </div>
         <div class="field">
           <label>City / Metro Area <span class="req">*</span></label>
@@ -472,7 +472,7 @@
         </div>
         <div class="field full">
           <label>Preferred Neighborhoods or Property Type <span class="opt">(optional)</span></label>
-          <input type="text" name="home_neighborhoods" placeholder="e.g. Fishtown rowhome, Center City condo, single-family with yard...">
+          <input type="text" name="home_neighborhoods" placeholder="e.g. rowhome, condo, single-family with yard...">
           <span class="hint">Helps tailor local program eligibility and property-specific guidance (e.g. FHA property condition issues for older homes)</span>
         </div>
       </div>
@@ -484,11 +484,11 @@
       <div class="field-grid cols-3">
         <div class="field">
           <label>Base Salary (Gross Annual) <span class="req">*</span></label>
-          <input type="text" name="income_salary" placeholder="e.g. $123,000">
+          <input type="text" name="income_salary" placeholder="e.g. $75,000">
         </div>
         <div class="field">
           <label>Annual Bonus <span class="opt">(optional)</span></label>
-          <input type="text" name="income_bonus" placeholder="e.g. $19,000">
+          <input type="text" name="income_bonus" placeholder="e.g. $5,000">
           <span class="hint">Lenders may count this with 2-year history; important for DTI and tax modeling</span>
         </div>
         <div class="field">
@@ -519,7 +519,7 @@
         </div>
         <div class="field">
           <label>401(k) Contribution Rate <span class="opt">(optional)</span></label>
-          <input type="text" name="income_401k_rate" placeholder="e.g. 7%">
+          <input type="text" name="income_401k_rate" placeholder="e.g. 6%">
           <span class="hint">Used to calculate accurate take-home pay</span>
         </div>
       </div>
@@ -547,7 +547,7 @@
         </div>
         <div class="field">
           <label>Monthly Debt Payments <span class="opt">(optional)</span></label>
-          <input type="text" name="credit_monthly_debt" placeholder="e.g. $450">
+          <input type="text" name="credit_monthly_debt" placeholder="e.g. $300">
           <span class="hint">Used in debt-to-income (DTI) calculation for lender qualifying</span>
         </div>
         <div class="field">
@@ -580,8 +580,8 @@
           </div>
         </div>
         <div class="asset-fields">
-          <div class="field"><label>Total Balance <span class="req">*</span></label><input type="text" name="asset_cash" placeholder="e.g. $25,000"></div>
-          <div class="field"><label>Emergency Fund Target <span class="opt">(optional)</span></label><input type="text" name="asset_cash_reserve" placeholder="e.g. $10,000 (keep aside)"></div>
+          <div class="field"><label>Total Balance <span class="req">*</span></label><input type="text" name="asset_cash" placeholder="e.g. $15,000"></div>
+          <div class="field"><label>Emergency Fund Target <span class="opt">(optional)</span></label><input type="text" name="asset_cash_reserve" placeholder="e.g. $5,000 (keep aside)"></div>
         </div>
       </div>
 
@@ -594,8 +594,8 @@
           </div>
         </div>
         <div class="asset-fields">
-          <div class="field"><label>Current Market Value <span class="opt">(optional)</span></label><input type="text" name="asset_brokerage_value" placeholder="e.g. $64,000"></div>
-          <div class="field"><label>Approximate Cost Basis <span class="opt">(optional)</span></label><input type="text" name="asset_brokerage_basis" placeholder="e.g. $44,000"><span class="hint">If unknown, we'll estimate conservatively</span></div>
+          <div class="field"><label>Current Market Value <span class="opt">(optional)</span></label><input type="text" name="asset_brokerage_value" placeholder="e.g. $30,000"></div>
+          <div class="field"><label>Approximate Cost Basis <span class="opt">(optional)</span></label><input type="text" name="asset_brokerage_basis" placeholder="e.g. $20,000"><span class="hint">If unknown, we'll estimate conservatively</span></div>
         </div>
       </div>
 
@@ -608,8 +608,8 @@
           </div>
         </div>
         <div class="asset-fields">
-          <div class="field"><label>Total Balance <span class="opt">(optional)</span></label><input type="text" name="asset_roth_balance" placeholder="e.g. $17,000"></div>
-          <div class="field"><label>Contribution Amount <span class="opt">(optional)</span></label><input type="text" name="asset_roth_contributions" placeholder="e.g. $15,000"><span class="hint">Contributions are always tax-free to withdraw</span></div>
+          <div class="field"><label>Total Balance <span class="opt">(optional)</span></label><input type="text" name="asset_roth_balance" placeholder="e.g. $12,000"></div>
+          <div class="field"><label>Contribution Amount <span class="opt">(optional)</span></label><input type="text" name="asset_roth_contributions" placeholder="e.g. $10,000"><span class="hint">Contributions are always tax-free to withdraw</span></div>
           <div class="field"><label>Account Age <span class="opt">(optional)</span></label>
             <select name="asset_roth_age">
               <option value="">Select...</option>
@@ -644,7 +644,7 @@
           </div>
         </div>
         <div class="asset-fields">
-          <div class="field"><label>Vested Balance <span class="req">*</span></label><input type="text" name="asset_401k_balance" placeholder="e.g. $207,000"></div>
+          <div class="field"><label>Vested Balance <span class="req">*</span></label><input type="text" name="asset_401k_balance" placeholder="e.g. $45,000"></div>
           <div class="field"><label>Does Plan Allow Loans? <span class="opt">(optional)</span></label>
             <select name="asset_401k_loans">
               <option value="">Select if known...</option>
@@ -665,7 +665,7 @@
           </div>
         </div>
         <div class="asset-fields">
-          <div class="field"><label>Current Market Value <span class="opt">(optional)</span></label><input type="text" name="asset_crypto_value" placeholder="e.g. $12,000"></div>
+          <div class="field"><label>Current Market Value <span class="opt">(optional)</span></label><input type="text" name="asset_crypto_value" placeholder="e.g. $5,000"></div>
           <div class="field"><label>Holding Period <span class="opt">(optional)</span></label>
             <select name="asset_crypto_holding">
               <option value="">Select if known...</option>
@@ -688,7 +688,7 @@
           </div>
         </div>
         <div class="asset-fields">
-          <div class="field"><label>Expected Gift Amount <span class="opt">(optional)</span></label><input type="text" name="asset_gift" placeholder="e.g. $20,000 from parents"></div>
+          <div class="field"><label>Expected Gift Amount <span class="opt">(optional)</span></label><input type="text" name="asset_gift" placeholder="e.g. $10,000 from parents"></div>
         </div>
       </div>
     </div>
@@ -709,7 +709,7 @@
         </div>
         <div class="field">
           <label>Minimum Post-Closing Cash Reserve <span class="opt">(optional)</span></label>
-          <input type="text" name="dp_reserve" placeholder="e.g. $15,000 — I want at least this left over">
+          <input type="text" name="dp_reserve" placeholder="e.g. $10,000 — I want at least this left over">
           <span class="hint">We'll flag any scenario that falls below this threshold</span>
         </div>
         <div class="field full">
@@ -762,7 +762,7 @@
         </div>
         <div class="field">
           <label>Expected Capital Gains This Year <span class="opt">(optional)</span></label>
-          <input type="text" name="tax_cap_gains" placeholder="e.g. $0, or ~$30K from stock sales">
+          <input type="text" name="tax_cap_gains" placeholder="e.g. $0, or ~$10K from stock sales">
           <span class="hint">Additional gains can push you into a higher LTCG bracket</span>
         </div>
         <div class="field">
@@ -771,7 +771,7 @@
         </div>
         <div class="field">
           <label>Approximate MAGI Last Year <span class="opt">(optional)</span></label>
-          <input type="text" name="tax_magi" placeholder="e.g. ~$135,000">
+          <input type="text" name="tax_magi" placeholder="e.g. ~$80,000">
           <span class="hint">Modified Adjusted Gross Income — used for Roth phase-out and NIIT</span>
         </div>
       </div>
@@ -794,7 +794,7 @@
         </div>
         <div class="field">
           <label>Partner / Co-Borrower Income <span class="opt">(optional)</span></label>
-          <input type="text" name="priority_partner_income" placeholder="e.g. $85,000 salary + $10K bonus">
+          <input type="text" name="priority_partner_income" placeholder="e.g. $60,000 salary">
           <span class="hint">If purchasing with a partner, combined income significantly changes the analysis</span>
         </div>
         <div class="field full">
