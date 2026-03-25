@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyer Financial Blueprint — First-Time Homebuyer Financial Readiness Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --slate: #1c2b3a;
+    --teal: #0d7377;
+    --teal-light: #14a085;
+    --teal-pale: #e6f4f3;
+    --amber: #c8850a;
+    --amber-pale: #fdf5e6;
+    --rose: #b5341a;
+    --rose-pale: #fdf0ed;
+    --cream: #f9f7f3;
+    --warm-gray: #6b6659;
+    --border: rgba(13,115,119,0.15);
+    --border-soft: rgba(0,0,0,0.06);
+    --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit', sans-serif; background:var(--cream); color:var(--ink); line-height:1.7; font-size:15px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--slate);
+    padding: 80px 40px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(13,115,119,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 48px;
+    background: var(--cream);
+    clip-path: ellipse(52% 100% at 50% 100%);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,115,119,0.3);
+    border: 1px solid rgba(13,115,119,0.5);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal-light); margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5.5vw, 58px);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .hero h1 em { color: #7dd4d1; font-style: italic; }
+  .hero-sub {
+    font-size: 16px; color: rgba(255,255,255,0.5);
+    font-weight: 300; max-width: 560px;
+    margin-bottom: 48px; line-height: 1.75;
+  }
+  .profile-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px; color: rgba(255,255,255,0.7);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chip strong { color: #7dd4d1; font-weight: 600; font-size: 13px; }
+
+  /* ─── WRAP ─── */
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ─── ALERT BANNER ─── */
+  .alert-banner {
+    margin: 44px 0 0;
+    background: var(--slate);
+    border-radius: 16px;
+    padding: 26px 30px;
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .alert-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .alert-title { font-family: 'Playfair Display', serif; font-size: 18px; color: #7dd4d1; margin-bottom: 6px; }
+  .alert-body { font-size: 13.5px; color: rgba(255,255,255,0.6); line-height: 1.7; }
+  .alert-body strong { color: #7dd4d1; }
+
+  /* ─── SECTION ─── */
+  .section { margin-top: 72px; }
+  .section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 8px;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; color: var(--slate); margin-bottom: 8px;
+  }
+  .section-lead { font-size: 14.5px; color: var(--warm-gray); max-width: 680px; margin-bottom: 28px; line-height: 1.75; }
+  .section-divider { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 26px; }
+
+  /* ─── WATERFALL ─── */
+  .waterfall {
+    background: var(--slate);
+    border-radius: 18px; padding: 38px;
+  }
+  .waterfall-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: #7dd4d1; margin-bottom: 30px;
+  }
+  .wf-row {
+    display: grid;
+    grid-template-columns: 24px 1fr auto auto;
+    gap: 12px 18px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .wf-row:last-of-type { border-bottom: none; }
+  .wf-rank { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(255,255,255,0.2); }
+  .wf-name { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); }
+  .wf-name span { display: block; font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.38); margin-top: 2px; }
+  .wf-tax { font-size: 12px; color: rgba(255,255,255,0.38); text-align: right; white-space: nowrap; }
+  .wf-net { font-family: 'Playfair Display', serif; font-size: 17px; text-align: right; white-space: nowrap; }
+  .net-g { color: #7dd4d1; }
+  .net-y { color: #f0c060; }
+  .net-r { color: #f08070; }
+  .wf-total {
+    margin-top: 18px; padding-top: 18px;
+    border-top: 2px solid rgba(255,255,255,0.14);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .wf-total-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .wf-total-val { font-family: 'Playfair Display', serif; font-size: 32px; color: #7dd4d1; }
+  .wf-needs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 20px; }
+  @media(max-width:600px){ .wf-needs{ grid-template-columns:1fr 1fr; } }
+  .wf-need { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 14px 16px; }
+  .wf-need-label { font-size: 11px; color: rgba(255,255,255,0.38); font-weight: 500; margin-bottom: 4px; }
+  .wf-need-val { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(255,255,255,0.88); }
+  .wf-need-note { font-size: 11px; color: rgba(255,255,255,0.28); margin-top: 2px; }
+
+  /* ─── CARDS ─── */
+  .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media(max-width:660px){ .card-row{ grid-template-columns:1fr; } }
+  .card { background: #fff; border-radius: 14px; padding: 26px; border: 1px solid var(--border-soft); }
+  .card.teal-border { border-color: rgba(13,115,119,0.3); background: var(--teal-pale); }
+  .card.amber-border { border-color: rgba(200,133,10,0.3); background: var(--amber-pale); }
+  .card.rose-border { border-color: rgba(181,52,26,0.2); background: var(--rose-pale); }
+  .card-tag {
+    display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .tag-teal { background: rgba(13,115,119,0.15); color: var(--teal); }
+  .tag-amber { background: rgba(200,133,10,0.15); color: var(--amber); }
+  .tag-rose { background: rgba(181,52,26,0.12); color: var(--rose); }
+  .tag-gray { background: rgba(0,0,0,0.06); color: var(--warm-gray); }
+  .card h3 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; color: var(--slate); }
+  .card p { font-size: 13.5px; color: var(--warm-gray); margin-bottom: 16px; line-height: 1.65; }
+  .fact-list { list-style: none; }
+  .fact-list li {
+    font-size: 13.5px; padding: 6px 0;
+    border-bottom: 1px dashed var(--border-soft);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .fact-list li:last-child { border-bottom: none; }
+  .fi { flex-shrink: 0; margin-top: 2px; }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-radius: 12px; padding: 20px 24px;
+    margin: 20px 0; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .co-info { background: var(--teal-pale); border-left: 4px solid var(--teal); }
+  .co-warn { background: var(--amber-pale); border-left: 4px solid var(--amber); }
+  .co-danger { background: var(--rose-pale); border-left: 4px solid var(--rose); }
+  .co-success { background: var(--teal-pale); border-left: 4px solid var(--teal-light); }
+  .co-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .co-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; color: var(--slate); }
+  .co-body { font-size: 13.5px; color: var(--warm-gray); line-height: 1.65; }
+
+  /* ─── TABLES ─── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-soft); margin-top: 20px; }
+  .data-table th { background: var(--slate); color: rgba(255,255,255,0.65); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 14px 16px; text-align: left; }
+  .data-table td { padding: 13px 16px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: var(--cream); }
+  .txt-g { color: var(--teal); font-weight: 600; }
+  .txt-r { color: var(--rose); font-weight: 600; }
+  .txt-y { color: var(--amber); font-weight: 600; }
+
+  /* ─── CLOSING COSTS ─── */
+  .closing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:640px){ .closing-grid{ grid-template-columns: 1fr; } }
+  .cc-box { background: #fff; border-radius: 14px; border: 1px solid var(--border-soft); overflow: hidden; }
+  .cc-head { padding: 18px 22px; background: var(--slate); }
+  .cc-head-title { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; }
+  .cc-head-sub { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+  .cc-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--border-soft); font-size: 13.5px; }
+  .cc-row:last-child { border-bottom: none; }
+  .cc-row-label { color: var(--warm-gray); }
+  .cc-row-val { font-weight: 600; color: var(--slate); font-family: 'Playfair Display', serif; font-size: 15px; }
+  .cc-row.total .cc-row-label { font-weight: 700; color: var(--slate); font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .cc-row.total .cc-row-val { color: var(--rose); font-size: 18px; }
+  .cc-row.green-val .cc-row-val { color: var(--teal); }
+
+  /* ─── FINAL BOX ─── */
+  .final-box { background: var(--slate); border-radius: 18px; padding: 38px; }
+  .final-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #7dd4d1; margin-bottom: 28px; }
+  .final-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px; }
+  .final-row:last-child { border-bottom: none; }
+  .final-label { color: rgba(255,255,255,0.55); }
+  .final-val { font-family: 'Playfair Display', serif; font-size: 18px; color: rgba(255,255,255,0.85); }
+  .final-val.green { color: #7dd4d1; }
+  .final-val.red { color: #f08070; }
+  .final-val.gold { color: #f0c060; }
+  .final-sep { border-top: 2px solid rgba(255,255,255,0.14) !important; padding-top: 18px; margin-top: 8px; }
+  .final-result { margin-top: 22px; background: rgba(125,212,209,0.08); border: 1px solid rgba(125,212,209,0.2); border-radius: 12px; padding: 20px 22px; display: flex; align-items: flex-start; gap: 16px; }
+  .final-result-icon { font-size: 28px; }
+  .final-result-title { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #7dd4d1; margin-bottom: 6px; }
+  .final-result-body { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+  /* ─── STEPS ─── */
+  .steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .step { display: flex; gap: 20px; padding: 22px 26px; background: #fff; border-radius: 14px; border: 1px solid var(--border-soft); }
+  .step-n { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--teal); line-height: 1; min-width: 30px; }
+  .step h4 { font-size: 14px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+  .step p { font-size: 13.5px; color: var(--warm-gray); line-height: 1.65; }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 0; }
+  @media(max-width:700px){ .how-grid{ grid-template-columns:1fr; } }
+  .how-card { background: #fff; border: 1px solid var(--border-soft); border-radius: 14px; padding: 26px; }
+  .how-icon { font-size: 28px; margin-bottom: 14px; }
+  .how-card h4 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--slate); margin-bottom: 8px; }
+  .how-card p { font-size: 13.5px; color: var(--warm-gray); line-height: 1.65; }
+
+  /* ─── DISCLAIMER ─── */
+  .disclaimer { margin-top: 60px; padding: 18px 22px; background: rgba(0,0,0,0.04); border-radius: 10px; font-size: 11.5px; color: var(--warm-gray); line-height: 1.75; border: 1px solid var(--border); }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  .hero-inner > * { animation: fadeUp 0.5s ease both; }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.35s; }
+
+  /* ─── INTAKE FORM ─── */
+  .intake-section {
+    background: #fff;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 3px solid var(--teal);
+  }
+  .intake-inner {
+    max-width: 920px; margin: 0 auto;
+    padding: 60px 24px 64px;
+  }
+  .intake-header { text-align: center; margin-bottom: 48px; }
+  .intake-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 10px;
+  }
+  .intake-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; color: var(--slate); margin-bottom: 12px;
+  }
+  .intake-header p {
+    font-size: 14.5px; color: var(--warm-gray);
+    max-width: 560px; margin: 0 auto; line-height: 1.75;
+  }
+  .intake-group { margin-bottom: 44px; }
+  .intake-group-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 20px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--teal-pale);
+  }
+  .intake-group-icon { font-size: 18px; }
+  .field-grid { display: grid; gap: 16px; }
+  .field-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .field-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media(max-width:740px) {
+    .field-grid.cols-2,.field-grid.cols-3,.field-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width:520px) {
+    .field-grid.cols-2,.field-grid.cols-3,.field-grid.cols-4 { grid-template-columns: 1fr; }
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 11.5px; font-weight: 600; color: var(--slate); letter-spacing: 0.3px; }
+  .field label .req { color: var(--teal); margin-left: 2px; }
+  .field label .opt { color: var(--warm-gray); font-weight: 400; font-size: 11px; margin-left: 4px; }
+  .field .hint { font-size: 11px; color: var(--warm-gray); margin-top: -2px; line-height: 1.5; }
+  .field input, .field select, .field textarea {
+    font-family: 'Outfit', sans-serif; font-size: 14px; padding: 11px 14px;
+    border: 1.5px solid rgba(0,0,0,0.12); border-radius: 8px;
+    background: var(--cream); color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s; width: 100%; appearance: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13,115,119,0.1); background: #fff;
+  }
+  .field input::placeholder { color: rgba(0,0,0,0.28); }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230d7377' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer;
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field.full { grid-column: 1 / -1; }
+  .asset-row {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 12px 24px; padding: 18px 20px;
+    background: var(--cream); border: 1.5px solid var(--border-soft);
+    border-radius: 10px; align-items: center;
+  }
+  .asset-row + .asset-row { margin-top: 10px; }
+  .asset-row-label { font-size: 13.5px; font-weight: 600; color: var(--slate); display: flex; align-items: flex-start; gap: 10px; }
+  .asset-icon { font-size: 18px; flex-shrink: 0; }
+  .asset-label-text { line-height: 1.4; }
+  .asset-label-sub { font-size: 11.5px; font-weight: 400; color: var(--warm-gray); display: block; margin-top: 2px; }
+  .asset-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media(max-width:600px) { .asset-row { grid-template-columns: 1fr; } .asset-fields { grid-template-columns: 1fr; } }
+  .radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radio-pill input[type=radio] { display: none; }
+  .radio-pill label {
+    display: inline-block; padding: 8px 16px; border: 1.5px solid rgba(0,0,0,0.12);
+    border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--warm-gray);
+    cursor: pointer; transition: all 0.15s; background: var(--cream); white-space: nowrap;
+  }
+  .radio-pill input[type=radio]:checked + label { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .radio-pill label:hover { border-color: var(--teal); color: var(--teal); }
+  .check-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .check-pill input[type=checkbox] { display: none; }
+  .check-pill label {
+    display: inline-block; padding: 7px 14px; border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 8px; font-size: 12.5px; font-weight: 500; color: var(--warm-gray);
+    cursor: pointer; transition: all 0.15s; background: var(--cream);
+  }
+  .check-pill input[type=checkbox]:checked + label { background: var(--teal-pale); border-color: var(--teal); color: var(--teal); font-weight: 600; }
+  .intake-submit { text-align: center; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--border-soft); }
+  .intake-submit p { font-size: 13px; color: var(--warm-gray); margin-bottom: 20px; line-height: 1.6; }
+  .btn-submit {
+    display: inline-block; background: var(--teal); color: #fff;
+    font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600;
+    padding: 16px 48px; border-radius: 100px; border: none; cursor: pointer;
+    letter-spacing: 0.3px; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-submit:hover { background: #0a5c60; transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .required-note { font-size: 12px; color: var(--warm-gray); margin-bottom: 24px; }
+  .required-note .req { color: var(--teal); }
+
+  /* ─── VALIDATION ─── */
+  .field.has-error input,
+  .field.has-error select,
+  .field.has-error textarea { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(181,52,26,0.1); }
+  .field .error-msg { font-size: 11px; color: var(--rose); font-weight: 500; }
+
+  /* ─── EDIT / PRINT BUTTONS ─── */
+  .report-actions {
+    display: flex; gap: 12px; justify-content: center; margin: 32px 0;
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: var(--teal);
+    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 12px 28px; border-radius: 100px;
+    border: 2px solid var(--teal); cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { background: var(--teal-pale); transform: translateY(-1px); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal); color: #fff;
+    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 12px 28px; border-radius: 100px;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #0a5c60; transform: translateY(-1px); }
+
+  /* ─── STATE MANAGEMENT ─── */
+  #report-container { display: none; }
+  body.report-visible .intake-section { display: none; }
+  body.report-visible #report-container { display: block; }
+  body.report-visible .hero-sub.form-sub { display: none; }
+  body.report-visible .hero-sub.report-sub { display: block; }
+  .hero-sub.report-sub { display: none; }
+
+  /* ─── SCENARIO HIGHLIGHT ─── */
+  .scenario-best { background: var(--teal-pale) !important; }
+  .scenario-best td { background: var(--teal-pale) !important; }
+
+  /* ─── PRINT STYLES ─── */
+  @media print {
+    body { background: #fff !important; }
+    .intake-section, .report-actions, .btn-submit { display: none !important; }
+    .hero { padding: 40px 24px 32px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .waterfall, .final-box, .alert-banner, .data-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { break-inside: avoid; margin-top: 36px; }
+    .card, .waterfall, .final-box, .cc-box { break-inside: avoid; }
+    .wrap { padding-bottom: 20px; }
+    .hero::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Buyer Financial Blueprint</div>
+    <h1 id="hero-title">Your Path to<br><em>Homeownership</em></h1>
+    <p class="hero-sub form-sub">A complete financial blueprint built around your exact assets, credit profile, income, and tax situation. Fill out the form below to generate your personalized analysis.</p>
+    <p class="hero-sub report-sub">A complete financial blueprint built around your exact assets, credit profile, income, and tax situation — delivering pre-approval-quality insight in minutes.</p>
+    <div class="profile-chips" id="hero-chips"></div>
+  </div>
+</div>
+
+<!-- INTAKE FORM -->
+<div class="intake-section">
+  <div class="intake-inner">
+
+    <div class="intake-header">
+      <div class="intake-eyebrow">Your Financial Snapshot</div>
+      <h2>Tell Us About Your Situation</h2>
+      <p>Complete the fields below to generate a fully personalized financial blueprint. Every section of the analysis is driven by these inputs. Takes approximately 10 minutes.</p>
+    </div>
+
+    <p class="required-note"><span class="req">*</span> Required &nbsp;·&nbsp; Optional fields add depth but are not required for a complete analysis.</p>
+
+    <form id="intake-form" onsubmit="return false;">
+
+    <!-- GROUP 1: THE HOME -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">🏡</span> The Home</div>
+      <div class="field-grid cols-3">
+        <div class="field">
+          <label>Target Purchase Price <span class="req">*</span></label>
+          <input type="text" name="home_price" placeholder="e.g. $700,000">
+        </div>
+        <div class="field">
+          <label>City / Metro Area <span class="req">*</span></label>
+          <select name="home_city">
+            <option value="">Select city...</option>
+            <option value="philadelphia">Philadelphia, PA</option>
+            <option value="" disabled>More cities coming soon</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Target Closing Timeline <span class="req">*</span></label>
+          <select name="home_timeline">
+            <option value="">Select timeframe...</option>
+            <option value="0-3">As soon as possible (0–3 months)</option>
+            <option value="3-6">3–6 months</option>
+            <option value="6-12">6–12 months</option>
+            <option value="12+">12+ months (planning ahead)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Preferred Neighborhoods or Property Type <span class="opt">(optional)</span></label>
+          <input type="text" name="home_neighborhoods" placeholder="e.g. Fishtown rowhome, Center City condo, single-family with yard...">
+          <span class="hint">Helps tailor local program eligibility and property-specific guidance (e.g. FHA property condition issues for older homes)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 2: INCOME -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">💼</span> Income &amp; Employment</div>
+      <div class="field-grid cols-3">
+        <div class="field">
+          <label>Base Salary (Gross Annual) <span class="req">*</span></label>
+          <input type="text" name="income_salary" placeholder="e.g. $123,000">
+        </div>
+        <div class="field">
+          <label>Annual Bonus <span class="opt">(optional)</span></label>
+          <input type="text" name="income_bonus" placeholder="e.g. $19,000">
+          <span class="hint">Lenders may count this with 2-year history; important for DTI and tax modeling</span>
+        </div>
+        <div class="field">
+          <label>Other Income Sources <span class="opt">(optional)</span></label>
+          <input type="text" name="income_other" placeholder="e.g. freelance, rental income, RSUs...">
+        </div>
+        <div class="field">
+          <label>Employment Type <span class="req">*</span></label>
+          <select name="income_employment_type">
+            <option value="">Select...</option>
+            <option value="w2-salary">W-2 Employee (salaried)</option>
+            <option value="w2-hourly">W-2 Employee (hourly)</option>
+            <option value="1099">Self-employed / 1099</option>
+            <option value="business">Business owner</option>
+            <option value="gov">Government / Military</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Years at Current Employer <span class="opt">(optional)</span></label>
+          <select name="income_years_employed">
+            <option value="">Select...</option>
+            <option value="<1">Less than 1 year</option>
+            <option value="1-2">1–2 years</option>
+            <option value="2-5">2–5 years</option>
+            <option value="5+">5+ years</option>
+          </select>
+          <span class="hint">Less than 2 years can complicate lender approval</span>
+        </div>
+        <div class="field">
+          <label>401(k) Contribution Rate <span class="opt">(optional)</span></label>
+          <input type="text" name="income_401k_rate" placeholder="e.g. 7%">
+          <span class="hint">Used to calculate accurate take-home pay</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 3: CREDIT & DEBT -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">📊</span> Credit &amp; Existing Debt</div>
+      <div class="field-grid cols-3">
+        <div class="field">
+          <label>Credit Score (Approximate) <span class="req">*</span></label>
+          <select name="credit_score">
+            <option value="">Select range...</option>
+            <option value="780">760+ (Excellent)</option>
+            <option value="750">740–759 (Very Good)</option>
+            <option value="730">720–739 (Good)</option>
+            <option value="710">700–719 (Good)</option>
+            <option value="690">680–699 (Fair)</option>
+            <option value="670">660–679 (Fair)</option>
+            <option value="650">640–659 (Below Average)</option>
+            <option value="610">580–639 (Poor)</option>
+            <option value="560">Below 580</option>
+          </select>
+          <span class="hint">Drives loan type recommendation, rate tier, and PMI cost</span>
+        </div>
+        <div class="field">
+          <label>Monthly Debt Payments <span class="opt">(optional)</span></label>
+          <input type="text" name="credit_monthly_debt" placeholder="e.g. $450">
+          <span class="hint">Used in debt-to-income (DTI) calculation for lender qualifying</span>
+        </div>
+        <div class="field">
+          <label>Any Recent Credit Events? <span class="opt">(optional)</span></label>
+          <select name="credit_events">
+            <option value="">Select if applicable...</option>
+            <option value="none">None</option>
+            <option value="late">Late payment in past 12 months</option>
+            <option value="collection">Collection account</option>
+            <option value="bankruptcy">Bankruptcy (discharged)</option>
+            <option value="foreclosure">Foreclosure or short sale</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 4: ASSETS -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">🏦</span> Assets &amp; Savings</div>
+      <p style="font-size:13.5px; color:var(--warm-gray); margin-bottom:18px; line-height:1.65;">
+        These are used to build the tax-optimized liquidation waterfall. Approximate values are fine.
+      </p>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">💵</span>
+          <div class="asset-label-text">
+            Cash / Checking / Savings
+            <span class="asset-label-sub">Includes HYSAs · Excludes amounts earmarked for emergency fund</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Total Balance <span class="req">*</span></label><input type="text" name="asset_cash" placeholder="e.g. $25,000"></div>
+          <div class="field"><label>Emergency Fund Target <span class="opt">(optional)</span></label><input type="text" name="asset_cash_reserve" placeholder="e.g. $10,000 (keep aside)"></div>
+        </div>
+      </div>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">📈</span>
+          <div class="asset-label-text">
+            Taxable Brokerage Account
+            <span class="asset-label-sub">Stocks, ETFs, mutual funds · Not retirement accounts</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Current Market Value <span class="opt">(optional)</span></label><input type="text" name="asset_brokerage_value" placeholder="e.g. $64,000"></div>
+          <div class="field"><label>Approximate Cost Basis <span class="opt">(optional)</span></label><input type="text" name="asset_brokerage_basis" placeholder="e.g. $44,000"><span class="hint">If unknown, we'll estimate conservatively</span></div>
+        </div>
+      </div>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">🟢</span>
+          <div class="asset-label-text">
+            Roth IRA
+            <span class="asset-label-sub">Separate contributions from earnings if possible</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Total Balance <span class="opt">(optional)</span></label><input type="text" name="asset_roth_balance" placeholder="e.g. $17,000"></div>
+          <div class="field"><label>Contribution Amount <span class="opt">(optional)</span></label><input type="text" name="asset_roth_contributions" placeholder="e.g. $15,000"><span class="hint">Contributions are always tax-free to withdraw</span></div>
+          <div class="field"><label>Account Age <span class="opt">(optional)</span></label>
+            <select name="asset_roth_age">
+              <option value="">Select...</option>
+              <option value="under5">Under 5 years old</option>
+              <option value="5plus">5+ years old</option>
+              <option value="unsure">Not sure</option>
+            </select>
+            <span class="hint">Affects whether earnings are tax-free at withdrawal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">🔵</span>
+          <div class="asset-label-text">
+            Traditional IRA <span class="opt" style="font-size:11px;">(if applicable)</span>
+            <span class="asset-label-sub">Pre-tax retirement savings</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Total Balance <span class="opt">(optional)</span></label><input type="text" name="asset_trad_ira" placeholder="e.g. $0 or $XX,000"></div>
+        </div>
+      </div>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">🏢</span>
+          <div class="asset-label-text">
+            401(k) / 403(b) / TSP
+            <span class="asset-label-sub">Employer retirement plan · Loan up to $50K analyzed</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Vested Balance <span class="req">*</span></label><input type="text" name="asset_401k_balance" placeholder="e.g. $207,000"></div>
+          <div class="field"><label>Does Plan Allow Loans? <span class="opt">(optional)</span></label>
+            <select name="asset_401k_loans">
+              <option value="">Select if known...</option>
+              <option value="yes">Yes — confirmed</option>
+              <option value="no">No — confirmed</option>
+              <option value="unsure">Not sure (we'll flag to check)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">₿</span>
+          <div class="asset-label-text">
+            Cryptocurrency <span class="opt" style="font-size:11px;">(if applicable)</span>
+            <span class="asset-label-sub">Bitcoin, ETH, etc. · Taxed like stocks — holding period critical</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Current Market Value <span class="opt">(optional)</span></label><input type="text" name="asset_crypto_value" placeholder="e.g. $12,000"></div>
+          <div class="field"><label>Holding Period <span class="opt">(optional)</span></label>
+            <select name="asset_crypto_holding">
+              <option value="">Select if known...</option>
+              <option value="long">All held >1 year (long-term)</option>
+              <option value="mix">Mix of long and short-term</option>
+              <option value="short">All held <1 year (short-term)</option>
+              <option value="unsure">Not sure</option>
+            </select>
+            <span class="hint">Short-term holdings taxed at up to 24% vs 15% for long-term</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="asset-row">
+        <div class="asset-row-label">
+          <span class="asset-icon">🎁</span>
+          <div class="asset-label-text">
+            Gift Funds <span class="opt" style="font-size:11px;">(if applicable)</span>
+            <span class="asset-label-sub">From family · Lenders require documentation</span>
+          </div>
+        </div>
+        <div class="asset-fields">
+          <div class="field"><label>Expected Gift Amount <span class="opt">(optional)</span></label><input type="text" name="asset_gift" placeholder="e.g. $20,000 from parents"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 5: DOWN PAYMENT PREFERENCES -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">🎯</span> Down Payment &amp; Goals</div>
+      <div class="field-grid cols-2">
+        <div class="field">
+          <label>Target Down Payment % <span class="req">*</span></label>
+          <div class="radio-group">
+            <div class="radio-pill"><input type="radio" name="dp_target" id="dp10" value="10"><label for="dp10">10%</label></div>
+            <div class="radio-pill"><input type="radio" name="dp_target" id="dp15" value="15"><label for="dp15">15%</label></div>
+            <div class="radio-pill"><input type="radio" name="dp_target" id="dp20" value="20"><label for="dp20">20%</label></div>
+            <div class="radio-pill"><input type="radio" name="dp_target" id="dpmax" value="max"><label for="dpmax">Maximum possible</label></div>
+            <div class="radio-pill"><input type="radio" name="dp_target" id="dpall" value="all" checked><label for="dpall">Not sure — show all</label></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Minimum Post-Closing Cash Reserve <span class="opt">(optional)</span></label>
+          <input type="text" name="dp_reserve" placeholder="e.g. $15,000 — I want at least this left over">
+          <span class="hint">We'll flag any scenario that falls below this threshold</span>
+        </div>
+        <div class="field full">
+          <label>Additional Scenarios to Model <span class="opt">(optional)</span></label>
+          <div class="check-group">
+            <div class="check-pill"><input type="checkbox" name="scenario_roommate" id="sc1"><label for="sc1">Roommate / rental income</label></div>
+            <div class="check-pill"><input type="checkbox" name="scenario_abatement" id="sc2"><label for="sc2">10-year tax abatement eligibility</label></div>
+            <div class="check-pill"><input type="checkbox" name="scenario_refi" id="sc3"><label for="sc3">Refinance math at lower future rate</label></div>
+            <div class="check-pill"><input type="checkbox" name="scenario_growth" id="sc4"><label for="sc4">Income growth scenario</label></div>
+            <div class="check-pill"><input type="checkbox" name="scenario_dual" id="sc5"><label for="sc5">Two-income household</label></div>
+            <div class="check-pill"><input type="checkbox" name="scenario_househack" id="sc6"><label for="sc6">Investment property / house hack</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 6: TAXES & RESIDENCY -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">🧾</span> Tax &amp; Residency Details</div>
+      <div class="field-grid cols-3">
+        <div class="field">
+          <label>Filing Status <span class="req">*</span></label>
+          <select name="tax_filing">
+            <option value="">Select...</option>
+            <option value="single">Single</option>
+            <option value="mfj">Married Filing Jointly</option>
+            <option value="mfs">Married Filing Separately</option>
+            <option value="hoh">Head of Household</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>First-Time Homebuyer? <span class="req">*</span></label>
+          <select name="tax_first_time">
+            <option value="">Select...</option>
+            <option value="yes">Yes — never owned a home</option>
+            <option value="yes-2yr">Yes — have not owned in past 2 years</option>
+            <option value="no">No — currently own / recently owned</option>
+          </select>
+          <span class="hint">Affects Roth IRA earnings exception and assistance programs</span>
+        </div>
+        <div class="field">
+          <label>City Resident? <span class="opt">(optional)</span></label>
+          <select name="tax_city_resident">
+            <option value="">Select...</option>
+            <option value="yes">Yes — buying within city limits</option>
+            <option value="no">No — buying in suburbs</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+          <span class="hint">City residents may pay additional wage tax — affects take-home</span>
+        </div>
+        <div class="field">
+          <label>Expected Capital Gains This Year <span class="opt">(optional)</span></label>
+          <input type="text" name="tax_cap_gains" placeholder="e.g. $0, or ~$30K from stock sales">
+          <span class="hint">Additional gains can push you into a higher LTCG bracket</span>
+        </div>
+        <div class="field">
+          <label>Any Planned Large Deductions? <span class="opt">(optional)</span></label>
+          <input type="text" name="tax_deductions" placeholder="e.g. large charitable donation, business deductions">
+        </div>
+        <div class="field">
+          <label>Approximate MAGI Last Year <span class="opt">(optional)</span></label>
+          <input type="text" name="tax_magi" placeholder="e.g. ~$135,000">
+          <span class="hint">Modified Adjusted Gross Income — used for Roth phase-out and NIIT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 7: PRIORITIES & NOTES -->
+    <div class="intake-group">
+      <div class="intake-group-title"><span class="intake-group-icon">📝</span> Priorities &amp; Special Circumstances</div>
+      <div class="field-grid cols-2">
+        <div class="field">
+          <label>Biggest Financial Concern <span class="opt">(optional)</span></label>
+          <select name="priority_concern">
+            <option value="">Select if applicable...</option>
+            <option value="liquidity">Post-closing liquidity — don't want to be cash-poor</option>
+            <option value="monthly">Monthly payment affordability</option>
+            <option value="tax">Minimizing total tax hit</option>
+            <option value="job">Job stability / 401(k) loan risk</option>
+            <option value="full">Not sure — give me a full honest assessment</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Partner / Co-Borrower Income <span class="opt">(optional)</span></label>
+          <input type="text" name="priority_partner_income" placeholder="e.g. $85,000 salary + $10K bonus">
+          <span class="hint">If purchasing with a partner, combined income significantly changes the analysis</span>
+        </div>
+        <div class="field full">
+          <label>Anything Else We Should Know <span class="opt">(optional)</span></label>
+          <textarea name="priority_notes" placeholder="e.g. planning a career change in 2 years, expecting an inheritance, recently received RSU vest, planning to rent a room..."></textarea>
+          <span class="hint">The more context, the more accurate the risk assessment and recommendations</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="intake-submit">
+      <p>Your personalized Buyer Financial Blueprint will be generated instantly below.<br>
+      All calculations use 2026 tax rates, current program rules, and your city's specific costs.</p>
+      <button class="btn-submit" type="button" id="btn-generate" onclick="handleSubmit()">Generate Financial Blueprint →</button>
+    </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- REPORT CONTAINER -->
+<div id="report-container">
+  <div class="wrap">
+    <div class="report-actions">
+      <button class="btn-secondary" onclick="showForm()">← Edit Inputs</button>
+      <button class="btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div id="report-alert"></div>
+    <div id="report-loan"></div>
+    <div id="report-waterfall"></div>
+    <div id="report-scenarios"></div>
+    <div id="report-closing"></div>
+    <div id="report-budget"></div>
+    <div id="report-tax"></div>
+    <div id="report-process"></div>
+    <div id="report-action"></div>
+    <div class="report-actions" style="margin-top:48px;">
+      <button class="btn-secondary" onclick="showForm()">← Edit Inputs</button>
+      <button class="btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> This analysis is for educational purposes only and does not constitute financial, tax, legal, or mortgage advice. All estimates use current published IRS rates and standard assumptions. Buyers should consult a licensed CPA, financial advisor, and mortgage professional before executing any transactions. Retirement account rules, assistance program availability, and mortgage rates are subject to change.
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CITY CONFIGURATION
+// ═══════════════════════════════════════════════════════════
+const CITY_CONFIGS = {
+  philadelphia: {
+    name: 'Philadelphia, PA',
+    state: 'PA',
+    transferTaxTotal: 0.04578,
+    transferTaxBuyerShare: 0.02289,
+    propertyTaxRate: 0.013998,
+    homesteadExemption: 100000,
+    wageTaxResident: 0.0374,
+    wageTaxNonResident: 0.03044,
+    schoolIncomeTax: 0.0374,
+    stateIncomeTax: 0.0307,
+    fhaLimit: 630200,
+    conventionalLimit: 832750,
+    phfa: {
+      incomeLimit: 143200,
+      priceLimit: 709300,
+      kfitPercent: 0.05,
+      kfitMinFico: 660,
+      keystoneAdvantageMax: 6000,
+      keystoneAdvantagePercent: 0.04
+    },
+    closingCosts: {
+      titleInsurance: [2200, 3500],
+      originationFees: [1500, 3000],
+      appraisal: [600, 800],
+      prepaidInsurance: [1800, 2800],
+      recordingAndInspections: [800, 1500]
+    },
+    monthlyEstimates: {
+      utilities: [220, 300],
+      internetPhone: [160, 200],
+      groceries: [400, 600],
+      transportation: [150, 400],
+      subscriptionsMisc: [75, 100]
+    },
+    sellerConcessionLimits: [[20, 0.09], [10, 0.06], [0, 0.03]]
+  }
+};
+
+// ═══════════════════════════════════════════════════════════
+// 2026 TAX CONSTANTS
+// ═══════════════════════════════════════════════════════════
+const TAX = {
+  brackets: {
+    single: [
+      [0, 11925, 0.10],
+      [11925, 48475, 0.12],
+      [48475, 103350, 0.22],
+      [103350, 197300, 0.24],
+      [197300, 250525, 0.32],
+      [250525, 626350, 0.35],
+      [626350, Infinity, 0.37]
+    ],
+    mfj: [
+      [0, 23850, 0.10],
+      [23850, 96950, 0.12],
+      [96950, 206700, 0.22],
+      [206700, 394600, 0.24],
+      [394600, 501050, 0.32],
+      [501050, 751600, 0.35],
+      [751600, Infinity, 0.37]
+    ]
+  },
+  standardDeduction: { single: 15000, mfj: 30000, mfs: 15000, hoh: 22500 },
+  ltcg: {
+    single: [[0, 48350, 0], [48350, 533400, 0.15], [533400, Infinity, 0.20]],
+    mfj: [[0, 96700, 0], [96700, 600050, 0.15], [600050, Infinity, 0.20]]
+  },
+  niitThreshold: { single: 200000, mfj: 250000, mfs: 125000, hoh: 200000 },
+  niitRate: 0.038,
+  ssWageBase: 176100,
+  ssRate: 0.062,
+  medicareRate: 0.0145,
+  supplementalRate: 0.22,
+  defaultMortgageRate: 0.06,
+  repairReservePercent: 0.01,
+  homeInsuranceRate: 0.004
+};
+
+// ═══════════════════════════════════════════════════════════
+// UTILITY FUNCTIONS
+// ═══════════════════════════════════════════════════════════
+function parseMoney(str) {
+  if (!str) return 0;
+  const cleaned = String(str).replace(/[$,\s]/g, '').replace(/[kK]$/, '000');
+  const n = parseFloat(cleaned);
+  return isNaN(n) ? 0 : n;
+}
+
+function parsePercent(str) {
+  if (!str) return 0;
+  const cleaned = String(str).replace(/[%\s]/g, '');
+  const n = parseFloat(cleaned);
+  return isNaN(n) ? 0 : n / 100;
+}
+
+function fmt(n) {
+  if (n === undefined || n === null || isNaN(n)) return '$0';
+  const abs = Math.abs(Math.round(n));
+  const formatted = '$' + abs.toLocaleString('en-US');
+  return n < 0 ? '-' + formatted : formatted;
+}
+
+function fmtK(n) {
+  if (Math.abs(n) >= 1000) return '$' + Math.round(n / 1000).toLocaleString('en-US') + 'K';
+  return fmt(n);
+}
+
+function fmtPct(n) {
+  return (n * 100).toFixed(1) + '%';
+}
+
+function fmtPct2(n) {
+  return (n * 100).toFixed(2) + '%';
+}
+
+function mid(range) {
+  return (range[0] + range[1]) / 2;
+}
+
+// ═══════════════════════════════════════════════════════════
+// CALCULATION ENGINE
+// ═══════════════════════════════════════════════════════════
+
+function calcFederalTax(taxableIncome, filing) {
+  const brackets = TAX.brackets[filing] || TAX.brackets.single;
+  let tax = 0;
+  for (const [min, max, rate] of brackets) {
+    if (taxableIncome <= min) break;
+    tax += (Math.min(taxableIncome, max) - min) * rate;
+  }
+  return tax;
+}
+
+function calcMarginalRate(taxableIncome, filing) {
+  const brackets = TAX.brackets[filing] || TAX.brackets.single;
+  let rate = 0.10;
+  for (const [min, max, r] of brackets) {
+    if (taxableIncome > min) rate = r;
+  }
+  return rate;
+}
+
+function calcLTCGRate(taxableIncome, filing) {
+  const brackets = TAX.ltcg[filing] || TAX.ltcg.single;
+  let rate = 0;
+  for (const [min, max, r] of brackets) {
+    if (taxableIncome > min) rate = r;
+  }
+  return rate;
+}
+
+function calcTakeHome(inputs, city) {
+  const salary = inputs.income_salary;
+  const bonus = inputs.income_bonus || 0;
+  const k401Rate = inputs.income_401k_rate || 0;
+  const filing = inputs.tax_filing || 'single';
+  const isResident = inputs.tax_city_resident === 'yes' || inputs.tax_city_resident === 'unsure';
+
+  const k401Contrib = salary * k401Rate;
+  const stdDeduction = TAX.standardDeduction[filing] || TAX.standardDeduction.single;
+
+  // Federal tax: 401k reduces taxable income
+  const federalTaxable = Math.max(0, salary - k401Contrib - stdDeduction);
+  const federalTax = calcFederalTax(federalTaxable, filing === 'mfj' ? 'mfj' : 'single');
+
+  // PA state tax: applies to GROSS (401k is NOT deductible for PA)
+  const stateTax = salary * city.stateIncomeTax;
+
+  // City wage tax: applies to GROSS
+  const cityTax = isResident ? salary * city.wageTaxResident : 0;
+
+  // FICA
+  const ssTax = Math.min(salary, TAX.ssWageBase) * TAX.ssRate;
+  const medicareTax = salary * TAX.medicareRate;
+
+  const annualNet = salary - k401Contrib - federalTax - stateTax - cityTax - ssTax - medicareTax;
+  const monthlyNet = annualNet / 12;
+  const biweeklyNet = annualNet / 26;
+
+  // Bonus net (supplemental withholding)
+  const bonusFedTax = bonus * TAX.supplementalRate;
+  const bonusStateTax = bonus * city.stateIncomeTax;
+  const bonusCityTax = isResident ? bonus * city.wageTaxResident : 0;
+  const bonusSS = Math.min(bonus, Math.max(0, TAX.ssWageBase - salary)) * TAX.ssRate;
+  const bonusMedicare = bonus * TAX.medicareRate;
+  const bonusNet = bonus - bonusFedTax - bonusStateTax - bonusCityTax - bonusSS - bonusMedicare;
+
+  return {
+    salary, bonus, k401Contrib, k401Rate,
+    federalTax, stateTax, cityTax, ssTax, medicareTax,
+    annualNet, monthlyNet, biweeklyNet,
+    bonusNet,
+    marginalRate: calcMarginalRate(federalTaxable, filing === 'mfj' ? 'mfj' : 'single'),
+    ltcgRate: calcLTCGRate(federalTaxable, filing === 'mfj' ? 'mfj' : 'single'),
+    federalTaxable
+  };
+}
+
+function calcMortgagePayment(principal, annualRate, termYears) {
+  if (principal <= 0) return 0;
+  const r = annualRate / 12;
+  const n = termYears * 12;
+  if (r === 0) return principal / n;
+  return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+}
+
+function calcPMIRate(creditScore) {
+  if (creditScore >= 760) return 0.0022;
+  if (creditScore >= 740) return 0.0030;
+  if (creditScore >= 720) return 0.0040;
+  if (creditScore >= 700) return 0.0055;
+  if (creditScore >= 680) return 0.0065;
+  if (creditScore >= 660) return 0.0080;
+  if (creditScore >= 640) return 0.0090;
+  return 0.0110;
+}
+
+function calcLoanRecommendation(inputs, city) {
+  const price = inputs.home_price;
+  const credit = inputs.credit_score;
+  const salary = inputs.income_salary;
+  const isFirstTime = inputs.tax_first_time === 'yes' || inputs.tax_first_time === 'yes-2yr';
+
+  const result = {
+    conventional: { eligible: true, reasons: [] },
+    fha: { eligible: true, reasons: [] },
+    phfa: { keystoneEligible: false, kfitEligible: false, kfitAmount: 0, keystoneAdvantageAmount: 0, reasons: [] },
+    recommended: 'conventional'
+  };
+
+  // Conventional analysis
+  if (price > city.conventionalLimit) {
+    result.conventional.reasons.push('Purchase price exceeds conforming limit (' + fmt(city.conventionalLimit) + ') — jumbo loan territory');
+  }
+  if (credit >= 740) {
+    result.conventional.reasons.push('Excellent credit qualifies for top-tier conventional pricing');
+  }
+
+  // FHA analysis
+  const fhaMinDown = price * 0.035;
+  const fhaLoanAmount = price - fhaMinDown;
+  if (fhaLoanAmount > city.fhaLimit) {
+    result.fha.eligible = false;
+    result.fha.reasons.push('At 3.5% down, loan amount (' + fmt(fhaLoanAmount) + ') exceeds FHA limit (' + fmt(city.fhaLimit) + ')');
+  }
+  if (credit >= 740) {
+    result.fha.reasons.push('With excellent credit, conventional pricing is superior — FHA adds unnecessary MIP costs');
+  }
+  result.fha.reasons.push('FHA requires 1.75% upfront MIP (' + fmt(price * 0.0175) + ') added to loan balance');
+  result.fha.reasons.push('Annual MIP of 0.55-0.75% lasts life of loan with less than 10% down');
+
+  // PHFA analysis
+  if (city.phfa) {
+    const p = city.phfa;
+    const incomeOk = salary <= p.incomeLimit;
+    const priceOk = price <= p.priceLimit;
+
+    if (incomeOk && priceOk && isFirstTime) {
+      result.phfa.keystoneEligible = true;
+      result.phfa.reasons.push('Income (' + fmt(salary) + ') under limit (' + fmt(p.incomeLimit) + ')');
+      result.phfa.reasons.push('Price (' + fmt(price) + ') under limit (' + fmt(p.priceLimit) + ')');
+
+      if (credit >= p.kfitMinFico) {
+        result.phfa.kfitEligible = true;
+        result.phfa.kfitAmount = price * p.kfitPercent;
+        result.phfa.reasons.push('K-FIT eligible: ' + fmt(result.phfa.kfitAmount) + ' forgivable over 10 years (FICO ' + credit + ' >= ' + p.kfitMinFico + ')');
+      }
+
+      result.phfa.keystoneAdvantageAmount = Math.min(p.keystoneAdvantageMax, price * p.keystoneAdvantagePercent);
+      result.phfa.reasons.push('Keystone Advantage: ' + fmt(result.phfa.keystoneAdvantageAmount) + ' at 0% interest, 10-year repayment');
+      result.phfa.reasons.push('Note: K-FIT and Keystone Advantage cannot be stacked');
+    } else {
+      if (!incomeOk) result.phfa.reasons.push('Income exceeds PHFA limit (' + fmt(p.incomeLimit) + ')');
+      if (!priceOk) result.phfa.reasons.push('Price exceeds PHFA limit (' + fmt(p.priceLimit) + ')');
+      if (!isFirstTime) result.phfa.reasons.push('PHFA requires first-time homebuyer status');
+    }
+  }
+
+  // Recommendation
+  if (credit < 620) {
+    result.recommended = result.fha.eligible ? 'fha' : 'conventional';
+  }
+
+  return result;
+}
+
+function calcWaterfall(inputs, takeHome) {
+  const sources = [];
+  const isFirstTime = inputs.tax_first_time === 'yes' || inputs.tax_first_time === 'yes-2yr';
+  const ltcgRate = takeHome.ltcgRate;
+  const marginalRate = takeHome.marginalRate;
+
+  // 1. Cash
+  const cashGross = Math.max(0, (inputs.asset_cash || 0) - (inputs.asset_cash_reserve || 0));
+  if (cashGross > 0) {
+    sources.push({ rank: sources.length + 1, name: 'Cash Savings (above emergency reserve)', desc: 'Emergency reserve of ' + fmt(inputs.asset_cash_reserve || 0) + ' kept aside', taxRate: 0, taxAmount: 0, grossAmount: cashGross, netAmount: cashGross, color: 'g' });
+  }
+
+  // 2. Gift funds
+  if (inputs.asset_gift > 0) {
+    sources.push({ rank: sources.length + 1, name: 'Gift Funds', desc: 'From family — lender will require gift letter documentation', taxRate: 0, taxAmount: 0, grossAmount: inputs.asset_gift, netAmount: inputs.asset_gift, color: 'g' });
+  }
+
+  // 3. Roth IRA contributions
+  const rothContribs = inputs.asset_roth_contributions || 0;
+  if (rothContribs > 0) {
+    sources.push({ rank: sources.length + 1, name: 'Roth IRA — Contributions Only', desc: 'Contributions always withdraw tax-free and penalty-free', taxRate: 0, taxAmount: 0, grossAmount: rothContribs, netAmount: rothContribs, color: 'g' });
+  }
+
+  // 4. Roth IRA earnings (first-time homebuyer exception)
+  const rothBalance = inputs.asset_roth_balance || 0;
+  const rothEarnings = Math.max(0, rothBalance - rothContribs);
+  const rothEarningsAvail = isFirstTime ? Math.min(rothEarnings, 10000) : 0;
+  if (rothEarningsAvail > 0) {
+    const rothAge5 = inputs.asset_roth_age === '5plus';
+    const rothTaxRate = rothAge5 ? 0 : marginalRate;
+    const rothTax = rothEarningsAvail * rothTaxRate;
+    sources.push({
+      rank: sources.length + 1,
+      name: 'Roth IRA — Earnings (First-Time Exception)',
+      desc: rothAge5 ? 'Account 5+ years: tax-free under first-time homebuyer exception (up to $10K)' : 'Account under 5 years: taxed at ordinary rate (' + fmtPct(marginalRate) + ') but no 10% penalty',
+      taxRate: rothTaxRate, taxAmount: rothTax,
+      grossAmount: rothEarningsAvail, netAmount: rothEarningsAvail - rothTax,
+      color: rothAge5 ? 'g' : 'y'
+    });
+  }
+
+  // 5. Taxable brokerage
+  const brokValue = inputs.asset_brokerage_value || 0;
+  if (brokValue > 0) {
+    const brokBasis = inputs.asset_brokerage_basis || brokValue * 0.60; // conservative estimate
+    const brokGains = Math.max(0, brokValue - brokBasis);
+    const brokTax = brokGains * ltcgRate;
+    sources.push({
+      rank: sources.length + 1,
+      name: 'Taxable Brokerage Account',
+      desc: 'Gains of ~' + fmt(brokGains) + ' taxed at ' + fmtPct(ltcgRate) + ' LTCG rate (held >1 year)',
+      taxRate: ltcgRate, taxAmount: brokTax,
+      grossAmount: brokValue, netAmount: brokValue - brokTax,
+      color: 'y'
+    });
+  }
+
+  // 6. Crypto
+  const cryptoValue = inputs.asset_crypto_value || 0;
+  if (cryptoValue > 0) {
+    const holding = inputs.asset_crypto_holding;
+    const cryptoTaxRate = (holding === 'short') ? marginalRate : (holding === 'long') ? ltcgRate : Math.max(ltcgRate, 0.15);
+    const cryptoBasis = cryptoValue * 0.50; // conservative: assume 50% gains
+    const cryptoGains = cryptoValue - cryptoBasis;
+    const cryptoTax = cryptoGains * cryptoTaxRate;
+    sources.push({
+      rank: sources.length + 1,
+      name: 'Cryptocurrency',
+      desc: holding === 'unsure' || !holding ? 'Holding period unknown — conservatively estimated. Verify per-lot dates.' : (holding === 'short' ? 'Short-term: taxed at ordinary rate (' + fmtPct(marginalRate) + ')' : 'Long-term: taxed at ' + fmtPct(ltcgRate) + ' LTCG rate'),
+      taxRate: cryptoTaxRate, taxAmount: cryptoTax,
+      grossAmount: cryptoValue, netAmount: cryptoValue - cryptoTax,
+      color: 'y'
+    });
+  }
+
+  // 7. Traditional IRA (first-time exception up to $10K)
+  const tradIRA = inputs.asset_trad_ira || 0;
+  if (tradIRA > 0 && isFirstTime) {
+    const tradAvail = Math.min(tradIRA, 10000);
+    const tradTax = tradAvail * marginalRate;
+    sources.push({
+      rank: sources.length + 1,
+      name: 'Traditional IRA (First-Time Exception)',
+      desc: 'Up to $10K penalty-free for first-time buyers — still taxed as ordinary income (' + fmtPct(marginalRate) + ')',
+      taxRate: marginalRate, taxAmount: tradTax,
+      grossAmount: tradAvail, netAmount: tradAvail - tradTax,
+      color: 'y'
+    });
+  }
+
+  // 8. 401(k) loan
+  const k401Balance = inputs.asset_401k_balance || 0;
+  const k401LoansAvail = inputs.asset_401k_loans !== 'no';
+  if (k401Balance > 0 && k401LoansAvail) {
+    const k401LoanMax = Math.min(50000, k401Balance * 0.5);
+    sources.push({
+      rank: sources.length + 1,
+      name: '401(k) Loan (if needed)',
+      desc: 'Up to ' + fmt(k401LoanMax) + ' with $0 tax if repaid. Interest goes back into your account. ' + (inputs.asset_401k_loans === 'unsure' ? 'Confirm loan availability with plan administrator.' : ''),
+      taxRate: 0, taxAmount: 0,
+      grossAmount: k401LoanMax, netAmount: k401LoanMax,
+      color: 'g',
+      is401kLoan: true
+    });
+  }
+
+  const totalGross = sources.reduce((s, x) => s + x.grossAmount, 0);
+  const totalTax = sources.reduce((s, x) => s + x.taxAmount, 0);
+  const totalNet = sources.reduce((s, x) => s + x.netAmount, 0);
+
+  return { sources, totalGross, totalTax, totalNet };
+}
+
+function calcClosingCosts(inputs, city, downPercent) {
+  const price = inputs.home_price;
+  const transferTax = price * city.transferTaxBuyerShare;
+  const titleIns = mid(city.closingCosts.titleInsurance);
+  const origination = mid(city.closingCosts.originationFees);
+  const appraisal = mid(city.closingCosts.appraisal);
+  const prepaidIns = mid(city.closingCosts.prepaidInsurance);
+  const recording = mid(city.closingCosts.recordingAndInspections);
+  const propTaxEscrow = (price - city.homesteadExemption) * city.propertyTaxRate / 12 * 4; // 4 months
+
+  const items = [
+    { label: 'Transfer tax (buyer\'s share)', amount: transferTax },
+    { label: 'Title insurance & fees', amount: titleIns },
+    { label: 'Lender origination fees', amount: origination },
+    { label: 'Appraisal', amount: appraisal },
+    { label: 'Prepaid insurance (1st year)', amount: prepaidIns },
+    { label: 'Property tax escrow (~4 months)', amount: propTaxEscrow },
+    { label: 'Recording fees + inspections', amount: recording }
+  ];
+
+  const total = items.reduce((s, x) => s + x.amount, 0);
+
+  // Seller concession limits
+  let concessionPct = 0.03;
+  for (const [threshold, pct] of city.sellerConcessionLimits) {
+    if (downPercent >= threshold) { concessionPct = pct; break; }
+  }
+  const maxConcession = price * concessionPct;
+  const realisticConcession = Math.min(total * 0.65, maxConcession); // conservative: 65% of costs covered
+
+  return {
+    items, total, maxConcession, concessionPct, realisticConcession,
+    outOfPocket: total - realisticConcession, transferTax
+  };
+}
+
+function calcDownPaymentScenarios(inputs, waterfall, city, takeHome) {
+  const price = inputs.home_price;
+  const credit = inputs.credit_score;
+  const rate = TAX.defaultMortgageRate;
+  const dpTarget = inputs.dp_target;
+  const userReserve = inputs.dp_reserve || 0;
+
+  // Always show all three for comparison
+  const percents = [0.10, 0.15, 0.20];
+
+  // Which percentage did the user select?
+  let userPct = 0.15; // default
+  if (dpTarget === '10') userPct = 0.10;
+  else if (dpTarget === '15') userPct = 0.15;
+  else if (dpTarget === '20') userPct = 0.20;
+
+  const scenarios = [];
+  for (const pct of percents) {
+    const downAmount = price * pct;
+    const loanAmount = price - downAmount;
+    const monthlyPI = calcMortgagePayment(loanAmount, rate, 30);
+    const pmiRate = pct >= 0.20 ? 0 : calcPMIRate(credit);
+    const monthlyPMI = loanAmount * pmiRate / 12;
+
+    const closing = calcClosingCosts(inputs, city, pct * 100);
+    const totalCashNeeded = downAmount + closing.outOfPocket;
+
+    // Walk waterfall to see what's consumed (excluding 401k loan)
+    let cashUsed = 0;
+    let needs401kLoan = 0;
+    const nonLoanNet = waterfall.sources.filter(s => !s.is401kLoan).reduce((s, x) => s + x.netAmount, 0);
+
+    if (totalCashNeeded <= nonLoanNet) {
+      cashUsed = totalCashNeeded;
+    } else {
+      cashUsed = nonLoanNet;
+      needs401kLoan = totalCashNeeded - nonLoanNet;
+    }
+
+    const postClosingCash = waterfall.totalNet - totalCashNeeded;
+
+    // Monthly budget for this scenario
+    const propTaxMonthly = Math.max(0, (price - city.homesteadExemption)) * city.propertyTaxRate / 12;
+    const insuranceMonthly = price * TAX.homeInsuranceRate / 12;
+    const k401LoanPayment = needs401kLoan > 0 ? calcMortgagePayment(needs401kLoan, 0.065, 10) : 0;
+
+    const totalHousing = monthlyPI + propTaxMonthly + insuranceMonthly + monthlyPMI + k401LoanPayment;
+    const housingPct = totalHousing / takeHome.monthlyNet;
+
+    let verdict = '';
+    let verdictClass = '';
+    if (housingPct <= 0.28) { verdict = 'Comfortable'; verdictClass = 'txt-g'; }
+    else if (housingPct <= 0.36) { verdict = 'Manageable'; verdictClass = 'txt-g'; }
+    else if (housingPct <= 0.43) { verdict = 'Stretched — tight year 1'; verdictClass = 'txt-y'; }
+    else { verdict = 'Caution — housing exceeds 43% of take-home (most lenders\' DTI ceiling)'; verdictClass = 'txt-r'; }
+
+    const belowReserve = userReserve > 0 && postClosingCash < userReserve;
+
+    scenarios.push({
+      pct, downAmount, loanAmount, monthlyPI, pmiRate, monthlyPMI,
+      closing, totalCashNeeded, postClosingCash, needs401kLoan, k401LoanPayment,
+      propTaxMonthly, insuranceMonthly, totalHousing, housingPct,
+      verdict, verdictClass, belowReserve
+    });
+  }
+
+  // Mark the user's selected scenario as "best" (primary for report)
+  // If "all" or "max", use a scoring heuristic
+  let bestIdx = 1; // default to 15%
+  if (dpTarget === 'all' || dpTarget === 'max' || dpTarget === '') {
+    let bestScore = -Infinity;
+    scenarios.forEach((s, i) => {
+      const score = s.postClosingCash * (s.housingPct < 0.43 ? 1 : 0.3) - s.needs401kLoan * 2;
+      if (score > bestScore) { bestScore = score; bestIdx = i; }
+    });
+  } else {
+    bestIdx = scenarios.findIndex(s => s.pct === userPct);
+    if (bestIdx === -1) bestIdx = 1;
+  }
+  scenarios[bestIdx].isBest = true;
+
+  return scenarios;
+}
+
+function calcRoommateIncome(inputs, city, scenario, takeHome) {
+  const monthlyRent = 1200; // default
+  const annualRent = monthlyRent * 12;
+  const deductibleRatio = 0.25; // 1/4 bedrooms
+
+  // Year 1 mortgage interest estimate (roughly 90% of payment is interest in year 1 for high-balance loans)
+  const annualPI = scenario.monthlyPI * 12;
+  const year1Interest = scenario.loanAmount * TAX.defaultMortgageRate; // approximate
+  const annualPropTax = scenario.propTaxMonthly * 12;
+  const annualInsurance = scenario.insuranceMonthly * 12;
+
+  const deductible = (year1Interest + annualPropTax + annualInsurance) * deductibleRatio;
+  const netTaxableRental = Math.max(0, annualRent - deductible);
+
+  const fedTax = netTaxableRental * takeHome.marginalRate;
+  const stateTax = netTaxableRental * city.stateIncomeTax;
+  const sitTax = netTaxableRental * city.schoolIncomeTax;
+  const totalTax = fedTax + stateTax + sitTax;
+
+  const annualNet = annualRent - totalTax;
+  const monthlyNet = annualNet / 12;
+
+  return {
+    monthlyRent, annualRent, deductibleRatio, deductible,
+    netTaxableRental, fedTax, stateTax, sitTax, totalTax,
+    annualNet, monthlyNet
+  };
+}
+
+// ═══════════════════════════════════════════════════════════
+// FORM HANDLING
+// ═══════════════════════════════════════════════════════════
+
+function collectFormData() {
+  const form = document.getElementById('intake-form');
+  const get = (name) => {
+    const el = form.querySelector(`[name="${name}"]`);
+    if (!el) return '';
+    if (el.type === 'checkbox') return el.checked;
+    return el.value;
+  };
+  const getRadio = (name) => {
+    const el = form.querySelector(`[name="${name}"]:checked`);
+    return el ? el.value : '';
+  };
+
+  return {
+    home_price: parseMoney(get('home_price')),
+    home_city: get('home_city'),
+    home_timeline: get('home_timeline'),
+    home_neighborhoods: get('home_neighborhoods'),
+
+    income_salary: parseMoney(get('income_salary')),
+    income_bonus: parseMoney(get('income_bonus')),
+    income_other: get('income_other'),
+    income_employment_type: get('income_employment_type'),
+    income_years_employed: get('income_years_employed'),
+    income_401k_rate: parsePercent(get('income_401k_rate')),
+
+    credit_score: parseInt(get('credit_score')) || 0,
+    credit_monthly_debt: parseMoney(get('credit_monthly_debt')),
+    credit_events: get('credit_events'),
+
+    asset_cash: parseMoney(get('asset_cash')),
+    asset_cash_reserve: parseMoney(get('asset_cash_reserve')),
+    asset_brokerage_value: parseMoney(get('asset_brokerage_value')),
+    asset_brokerage_basis: parseMoney(get('asset_brokerage_basis')),
+    asset_roth_balance: parseMoney(get('asset_roth_balance')),
+    asset_roth_contributions: parseMoney(get('asset_roth_contributions')),
+    asset_roth_age: get('asset_roth_age'),
+    asset_trad_ira: parseMoney(get('asset_trad_ira')),
+    asset_401k_balance: parseMoney(get('asset_401k_balance')),
+    asset_401k_loans: get('asset_401k_loans'),
+    asset_crypto_value: parseMoney(get('asset_crypto_value')),
+    asset_crypto_holding: get('asset_crypto_holding'),
+    asset_gift: parseMoney(get('asset_gift')),
+
+    dp_target: getRadio('dp_target'),
+    dp_reserve: parseMoney(get('dp_reserve')),
+    scenario_roommate: get('scenario_roommate'),
+
+    tax_filing: get('tax_filing'),
+    tax_first_time: get('tax_first_time'),
+    tax_city_resident: get('tax_city_resident'),
+    tax_cap_gains: parseMoney(get('tax_cap_gains')),
+    tax_magi: parseMoney(get('tax_magi')),
+
+    priority_concern: get('priority_concern'),
+    priority_partner_income: get('priority_partner_income'),
+    priority_notes: get('priority_notes')
+  };
+}
+
+function validateForm() {
+  const inputs = collectFormData();
+  const errors = [];
+
+  // Clear previous errors
+  document.querySelectorAll('.field.has-error').forEach(el => el.classList.remove('has-error'));
+  document.querySelectorAll('.error-msg').forEach(el => el.remove());
+
+  const required = [
+    ['home_price', 'Target purchase price is required', inputs.home_price > 0],
+    ['home_city', 'Please select a city', inputs.home_city !== ''],
+    ['home_timeline', 'Please select a timeline', inputs.home_timeline !== ''],
+    ['income_salary', 'Base salary is required', inputs.income_salary > 0],
+    ['income_employment_type', 'Please select employment type', inputs.income_employment_type !== ''],
+    ['credit_score', 'Please select a credit score range', inputs.credit_score > 0],
+    ['asset_cash', 'Cash balance is required (enter 0 if none)', inputs.asset_cash >= 0 && document.querySelector('[name="asset_cash"]').value !== ''],
+    ['asset_401k_balance', '401(k) balance is required (enter 0 if none)', inputs.asset_401k_balance >= 0 && document.querySelector('[name="asset_401k_balance"]').value !== ''],
+    ['tax_filing', 'Please select filing status', inputs.tax_filing !== ''],
+    ['tax_first_time', 'Please indicate first-time buyer status', inputs.tax_first_time !== '']
+  ];
+
+  for (const [name, msg, valid] of required) {
+    if (!valid) {
+      errors.push({ name, msg });
+      const el = document.querySelector(`[name="${name}"]`);
+      if (el) {
+        const field = el.closest('.field');
+        if (field) {
+          field.classList.add('has-error');
+          const errEl = document.createElement('span');
+          errEl.className = 'error-msg';
+          errEl.textContent = msg;
+          field.appendChild(errEl);
+        }
+      }
+    }
+  }
+
+  return { valid: errors.length === 0, errors, inputs };
+}
+
+// ═══════════════════════════════════════════════════════════
+// REPORT RENDERING
+// ═══════════════════════════════════════════════════════════
+
+function renderHero(inputs, city) {
+  document.getElementById('hero-title').innerHTML = `Your Path to <em>${fmt(inputs.home_price)}</em><br>in ${city.name}`;
+
+  const chips = [
+    { label: 'Credit Score', value: inputs.credit_score + '+' },
+    { label: 'Target Price', value: fmt(inputs.home_price) },
+    { label: 'Income', value: fmt(inputs.income_salary) },
+    { label: 'Filing', value: inputs.tax_filing === 'mfj' ? 'Married Filing Jointly' : inputs.tax_filing === 'single' ? 'Single' : inputs.tax_filing.toUpperCase() },
+    { label: 'First-Time Buyer', value: inputs.tax_first_time.startsWith('yes') ? 'Yes' : 'No' }
+  ];
+
+  document.getElementById('hero-chips').innerHTML = chips.map(c =>
+    `<div class="chip">${c.label}: <strong>${c.value}</strong></div>`
+  ).join('');
+}
+
+function renderAlert(inputs, waterfall, scenarios, city) {
+  const bestScenario = scenarios.find(s => s.isBest) || scenarios[1];
+  const el = document.getElementById('report-alert');
+  el.innerHTML = `
+    <div class="alert-banner">
+      <div class="alert-icon">✅</div>
+      <div>
+        <div class="alert-title">Buyer Assessment Summary</div>
+        <div class="alert-body">After modeling your full asset picture against <strong>2026 tax rates</strong>, your net liquidation power is approximately <strong>${fmt(waterfall.totalNet)}</strong>. You need <strong>${fmt(bestScenario.downAmount)}</strong> for a <strong>${Math.round(bestScenario.pct * 100)}% down payment</strong> plus approximately <strong>${fmt(bestScenario.closing.outOfPocket)}</strong> in closing costs. Combined with a strategic seller concession approach to cover ${city.name}'s high closing costs, this purchase is achievable${bestScenario.needs401kLoan > 0 ? ' — though it requires a 401(k) loan of ' + fmt(bestScenario.needs401kLoan) : ''}. This guide shows exactly how.</div>
+      </div>
+    </div>`;
+}
+
+function renderLoanSection(inputs, loanRec, city) {
+  const el = document.getElementById('report-loan');
+  const credit = inputs.credit_score;
+  const price = inputs.home_price;
+
+  let conventionalTag, conventionalClass, fhaTag, fhaClass;
+  if (loanRec.recommended === 'conventional') {
+    conventionalTag = '<div class="card-tag tag-teal">Recommended</div>';
+    conventionalClass = 'teal-border';
+    fhaTag = '<div class="card-tag tag-rose">Not Optimal Here</div>';
+    fhaClass = 'rose-border';
+  } else {
+    conventionalTag = '<div class="card-tag tag-amber">Alternative</div>';
+    conventionalClass = 'amber-border';
+    fhaTag = '<div class="card-tag tag-teal">Recommended</div>';
+    fhaClass = 'teal-border';
+  }
+
+  let phfaHTML = '';
+  if (loanRec.phfa.keystoneEligible || loanRec.phfa.reasons.length > 0) {
+    const items = loanRec.phfa.reasons.map(r => `<li><span class="fi">${loanRec.phfa.keystoneEligible ? '✓' : '✗'}</span> <span>${r}</span></li>`).join('');
+    phfaHTML = `
+      <div class="callout co-info" style="margin-top:18px;">
+        <div class="co-icon">💡</div>
+        <div>
+          <div class="co-title">State & Local Assistance Programs (PHFA)</div>
+          <div class="co-body"><ul class="fact-list">${items}</ul></div>
+        </div>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 01</div>
+      <h2>Recommended Loan Structure</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Based on your ${credit}+ credit score, ${fmt(inputs.income_salary)} income, and ${fmt(price)} purchase price, here's the loan analysis.</p>
+      <div class="card-row">
+        <div class="card ${conventionalClass}">
+          ${conventionalTag}
+          <h3>Conventional 30-Year Fixed</h3>
+          <p>With a ${credit}+ FICO score, you qualify for the best conventional pricing available.</p>
+          <ul class="fact-list">
+            <li><span class="fi">✓</span> <span>No PMI at 20% equity — saves ~${fmt(calcPMIRate(credit) * (price * 0.85) / 12)}/mo vs lower down</span></li>
+            <li><span class="fi">✓</span> <span>Conforming limit in ${city.name}: ${fmt(city.conventionalLimit)} — your loan amount fits</span></li>
+            <li><span class="fi">✓</span> <span>${credit}+ FICO = lowest rate tier available from any lender</span></li>
+            <li><span class="fi">⚠</span> <span>Rate-shop 3+ lenders in a 14-day window — 0.25% rate difference = ${fmt(price * 0.85 * 0.0025 * 30)}+ over loan life</span></li>
+          </ul>
+        </div>
+        <div class="card ${fhaClass}">
+          ${fhaTag}
+          <h3>FHA Loan Analysis</h3>
+          <p>${credit >= 700 ? 'FHA is designed for buyers with limited credit or low down payments. At your profile and price, it adds cost without benefit.' : 'FHA may be worth considering depending on your down payment capacity.'}</p>
+          <ul class="fact-list">
+            ${loanRec.fha.reasons.map(r => `<li><span class="fi">${loanRec.fha.eligible ? '⚠' : '✗'}</span> <span>${r}</span></li>`).join('')}
+          </ul>
+        </div>
+      </div>
+      ${phfaHTML}
+    </div>`;
+}
+
+function renderWaterfall(waterfall, scenarios) {
+  const el = document.getElementById('report-waterfall');
+  const bestScenario = scenarios.find(s => s.isBest) || scenarios[1];
+
+  const rows = waterfall.sources.map(s => `
+    <div class="wf-row">
+      <div class="wf-rank">${s.rank}</div>
+      <div class="wf-name">${s.name}<span>${s.desc}</span></div>
+      <div class="wf-tax">${s.taxRate === 0 ? '0% tax' : '~' + fmtPct(s.taxRate) + ' tax'}</div>
+      <div class="wf-net net-${s.color}">${fmt(s.netAmount)}</div>
+    </div>`).join('');
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 02</div>
+      <h2>Asset-by-Asset Liquidation Waterfall</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Your assets ranked by tax efficiency. The goal: reach the down payment target while minimizing tax drag. Sequencing matters enormously.</p>
+      <div class="waterfall">
+        <div class="waterfall-title">Down Payment Liquidation Waterfall — Ranked by Tax Efficiency</div>
+        ${rows}
+        <div class="wf-total">
+          <div class="wf-total-label">Your Total Net Available</div>
+          <div class="wf-total-val">${fmt(waterfall.totalNet)}</div>
+        </div>
+        <div class="wf-needs">
+          <div class="wf-need">
+            <div class="wf-need-label">Down Payment Goal (${Math.round(bestScenario.pct * 100)}%)</div>
+            <div class="wf-need-val">${fmt(bestScenario.downAmount)}</div>
+            <div class="wf-need-note">+ closing costs</div>
+          </div>
+          <div class="wf-need">
+            <div class="wf-need-label">Estimated Tax Drag</div>
+            <div class="wf-need-val">${fmt(waterfall.totalTax)}</div>
+            <div class="wf-need-note">Minimized via sequencing</div>
+          </div>
+          <div class="wf-need">
+            <div class="wf-need-label">Post-Closing Reserve</div>
+            <div class="wf-need-val">${fmt(bestScenario.postClosingCash)}</div>
+            <div class="wf-need-note">Liquidity health check</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderScenarios(scenarios, inputs, roommate) {
+  const el = document.getElementById('report-scenarios');
+
+  const rows = scenarios.map((s, i) => {
+    const label = Math.round(s.pct * 100) + '% Down' + (s.isBest ? ' ⭐' : '');
+    return `
+      <tr class="${s.isBest ? 'scenario-best' : ''}" ${i === 0 && !s.isBest ? 'style="background:var(--cream);"' : ''}>
+        <td><strong>${label}</strong></td>
+        <td>${fmt(s.downAmount)}</td>
+        <td>${fmt(s.loanAmount)}</td>
+        <td>${s.monthlyPMI > 0 ? '<span class="txt-y">' + fmt(s.monthlyPMI) + '/mo</span>' : '<span class="txt-g">$0</span>'}</td>
+        <td><span class="${s.postClosingCash > 20000 ? 'txt-g' : s.postClosingCash > 5000 ? 'txt-y' : 'txt-r'}">${fmt(s.postClosingCash)}</span></td>
+        <td>${s.needs401kLoan > 0 ? '<span class="txt-y">' + fmt(s.needs401kLoan) + '</span>' : '<span class="txt-g">None</span>'}</td>
+        <td><span class="${s.verdictClass}">${s.verdict}</span></td>
+      </tr>`;
+  }).join('');
+
+  // Roommate scenario row
+  let roommateRow = '';
+  let roommateCallout = '';
+  if (roommate && inputs.scenario_roommate) {
+    const bestS = scenarios.find(s => s.isBest) || scenarios[1];
+    roommateRow = `
+      <tr style="background:var(--teal-pale);">
+        <td><strong>${Math.round(bestS.pct * 100)}% + Roommate 🏠</strong></td>
+        <td>${fmt(bestS.downAmount)}</td>
+        <td>${fmt(bestS.loanAmount)}</td>
+        <td>${bestS.monthlyPMI > 0 ? '<span class="txt-y">' + fmt(bestS.monthlyPMI) + '/mo</span>' : '<span class="txt-g">$0</span>'}</td>
+        <td><span class="txt-g">${fmt(bestS.postClosingCash)}</span></td>
+        <td>${bestS.needs401kLoan > 0 ? fmt(bestS.needs401kLoan) : '<span class="txt-g">None</span>'}</td>
+        <td><span class="txt-g">Best monthly cash flow</span></td>
+      </tr>`;
+
+    roommateCallout = `
+      <div class="callout co-success" style="margin-top:20px;">
+        <div class="co-icon">🏠</div>
+        <div>
+          <div class="co-title">The Roommate Scenario</div>
+          <div class="co-body">Renting one room at $1,200/month yields approximately <strong>${fmt(roommate.monthlyNet)}/month after tax</strong>. This factors in proportional deductions (25% of mortgage interest, property tax, and insurance) against rental income, then taxes at your federal marginal rate (${fmtPct(roommate.fedTax > 0 ? roommate.fedTax / roommate.netTaxableRental : 0)}), PA state tax (3.07%), and Philadelphia School Income Tax (3.74%). Philadelphia requires a rental license and Certificate of Rental Suitability.</div>
+        </div>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 03</div>
+      <h2>Down Payment Scenario Comparison</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">20% down eliminates PMI but can leave you dangerously cash-light. Here's an honest comparison across scenarios.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Down Payment</th>
+            <th>Loan Amount</th>
+            <th>Monthly PMI</th>
+            <th>Post-Closing Cash</th>
+            <th>401(k) Loan</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+          ${roommateRow}
+        </tbody>
+      </table>
+      ${roommateCallout}
+    </div>`;
+}
+
+function renderClosingCosts(inputs, scenarios, city) {
+  const el = document.getElementById('report-closing');
+  const bestS = scenarios.find(s => s.isBest) || scenarios[1];
+  const cc = bestS.closing;
+
+  const costRows = cc.items.map(item =>
+    `<div class="cc-row"><div class="cc-row-label">${item.label}</div><div class="cc-row-val">${fmt(item.amount)}</div></div>`
+  ).join('');
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 04</div>
+      <h2>City-Specific Closing Cost Analysis</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">${city.name}'s ${fmtPct2(city.transferTaxTotal)} combined transfer tax is among the highest in the nation. Here's the full itemized picture and a seller concession strategy.</p>
+      <div class="closing-grid">
+        <div class="cc-box">
+          <div class="cc-head">
+            <div class="cc-head-title">Estimated Buyer Closing Costs</div>
+            <div class="cc-head-sub">${city.name} · ${fmt(inputs.home_price)} · ${Math.round(bestS.pct * 100)}% Conventional</div>
+          </div>
+          <div>
+            ${costRows}
+            <div class="cc-row total"><div class="cc-row-label">Total Estimated Closing Costs</div><div class="cc-row-val">${fmt(cc.total)}</div></div>
+          </div>
+        </div>
+        <div class="cc-box">
+          <div class="cc-head">
+            <div class="cc-head-title">Seller Concession Strategy</div>
+            <div class="cc-head-sub">Structuring the offer to reduce cash-to-close</div>
+          </div>
+          <div>
+            <div class="cc-row"><div class="cc-row-label">Max allowed concession (conventional)</div><div class="cc-row-val">${fmtPct(cc.concessionPct)} = ${fmt(cc.maxConcession)}</div></div>
+            <div class="cc-row"><div class="cc-row-label">Realistic negotiation ask</div><div class="cc-row-val">${fmt(cc.realisticConcession)}</div></div>
+            <div class="cc-row green-val"><div class="cc-row-label">Estimated costs covered</div><div class="cc-row-val">-${fmt(cc.realisticConcession)}</div></div>
+            <div class="cc-row"><div class="cc-row-label">Your out-of-pocket after concessions</div><div class="cc-row-val">${fmt(cc.outOfPocket)}</div></div>
+            <div class="cc-row"><div class="cc-row-label">Transfer tax (always buyer's cash)</div><div class="cc-row-val">${fmt(cc.transferTax)}</div></div>
+          </div>
+          <div style="padding:14px 20px; font-size:13px; color:var(--warm-gray); line-height:1.6; border-top:1px solid var(--border-soft);">
+            <strong>Tip:</strong> With this analysis in hand, you walk into offer negotiations knowing the exact concession amount needed — and why it's a reasonable ask.
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderMonthlyBudget(inputs, scenarios, takeHome, city, roommate) {
+  const el = document.getElementById('report-budget');
+  const bestS = scenarios.find(s => s.isBest) || scenarios[1];
+
+  const living = city.monthlyEstimates;
+  const totalLiving = mid(living.utilities) + mid(living.internetPhone) + mid(living.groceries) + mid(living.transportation) + mid(living.subscriptionsMisc);
+  const repairReserve = inputs.home_price * TAX.repairReservePercent / 12;
+  const debtPayments = inputs.credit_monthly_debt || 0;
+
+  const remainingAfterHousing = takeHome.monthlyNet - bestS.totalHousing;
+  const remainingAfterLiving = remainingAfterHousing - totalLiving - repairReserve - debtPayments;
+  const roommateNet = (roommate && inputs.scenario_roommate) ? roommate.monthlyNet : 0;
+  const trueDiscretionary = remainingAfterLiving + roommateNet;
+
+  let verdictText = '';
+  let verdictIcon = '';
+  if (bestS.housingPct <= 0.28) {
+    verdictText = `Your housing costs represent ${fmtPct(bestS.housingPct)} of take-home — well within the comfortable range. You have strong monthly cash flow.`;
+    verdictIcon = '✅';
+  } else if (bestS.housingPct <= 0.36) {
+    verdictText = `Your housing costs represent ${fmtPct(bestS.housingPct)} of take-home — manageable but leaving modest discretionary income. Your annual bonus of ${fmt(takeHome.bonusNet)} net provides a meaningful safety cushion.`;
+    verdictIcon = '✅';
+  } else if (bestS.housingPct <= 0.43) {
+    verdictText = `Your housing costs represent ${fmtPct(bestS.housingPct)} of take-home — this is stretched for year 1. However, your annual bonus (${fmt(takeHome.bonusNet)} net) provides a meaningful cushion, and the repair reserve can be funded partially from bonus income while you build cash flow.${roommateNet > 0 ? ' The roommate income transforms this picture significantly.' : ''}`;
+    verdictIcon = '⚠️';
+  } else {
+    verdictText = `Your housing costs at ${fmtPct(bestS.housingPct)} of take-home exceeds the 43% DTI threshold most lenders use. Consider a lower price point, higher down payment to reduce the loan, or additional income sources.`;
+    verdictIcon = '🚨';
+  }
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 05</div>
+      <h2>Full Monthly Affordability Analysis</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">Using your actual take-home pay (post all deductions), here's every monthly cost modeled — mortgage, taxes, insurance, PMI, living expenses, and repair reserves.</p>
+      <div class="final-box">
+        <div class="final-title">Monthly Budget — ${Math.round(bestS.pct * 100)}% Down Scenario${roommateNet > 0 ? ' + Roommate' : ''}</div>
+        <div class="final-row"><div class="final-label">Monthly take-home (salary only)</div><div class="final-val">${fmt(takeHome.monthlyNet)}</div></div>
+        <div class="final-row"><div class="final-label">Mortgage P&I (${fmtPct2(TAX.defaultMortgageRate)}, 30yr fixed)</div><div class="final-val red">-${fmt(bestS.monthlyPI)}</div></div>
+        <div class="final-row"><div class="final-label">Property tax (net of Homestead Exemption)</div><div class="final-val red">-${fmt(bestS.propTaxMonthly)}</div></div>
+        <div class="final-row"><div class="final-label">Homeowners insurance</div><div class="final-val red">-${fmt(bestS.insuranceMonthly)}</div></div>
+        ${bestS.monthlyPMI > 0 ? `<div class="final-row"><div class="final-label">PMI (cancels at 80% LTV)</div><div class="final-val red">-${fmt(bestS.monthlyPMI)}</div></div>` : ''}
+        ${bestS.k401LoanPayment > 0 ? `<div class="final-row"><div class="final-label">401(k) loan repayment</div><div class="final-val red">-${fmt(bestS.k401LoanPayment)}</div></div>` : ''}
+        <div class="final-row final-sep"><div class="final-label"><strong>Total housing obligation</strong></div><div class="final-val gold">${fmt(bestS.totalHousing)}/mo (${fmtPct(bestS.housingPct)} of take-home)</div></div>
+        <div class="final-row" style="margin-top:16px;"><div class="final-label">Remaining after housing</div><div class="final-val green">${fmt(remainingAfterHousing)}</div></div>
+        <div class="final-row"><div class="final-label">Living expenses (utilities, food, transport, misc)</div><div class="final-val red">-${fmt(totalLiving)}</div></div>
+        ${debtPayments > 0 ? `<div class="final-row"><div class="final-label">Existing debt payments</div><div class="final-val red">-${fmt(debtPayments)}</div></div>` : ''}
+        <div class="final-row"><div class="final-label">Home repair reserve (1% rule)</div><div class="final-val red">-${fmt(repairReserve)}</div></div>
+        ${roommateNet > 0 ? `<div class="final-row"><div class="final-label">Net roommate income (after tax)</div><div class="final-val green">+${fmt(roommateNet)}</div></div>` : ''}
+        <div class="final-row final-sep"><div class="final-label"><strong>True monthly discretionary</strong></div><div class="final-val ${trueDiscretionary > 500 ? 'green' : trueDiscretionary > 0 ? 'gold' : 'red'}">${fmt(trueDiscretionary)}</div></div>
+
+        <div class="final-result">
+          <div class="final-result-icon">${verdictIcon}</div>
+          <div>
+            <div class="final-result-title">Affordability Assessment</div>
+            <div class="final-result-body">${verdictText}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderTaxTable(waterfall) {
+  const el = document.getElementById('report-tax');
+
+  const rows = waterfall.sources.filter(s => !s.is401kLoan).map(s => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>${fmt(s.grossAmount)}</td>
+      <td class="${s.taxAmount === 0 ? 'txt-g' : 'txt-y'}">${s.taxAmount === 0 ? '$0' : fmt(s.taxAmount)}</td>
+      <td>${fmt(s.netAmount)}</td>
+      <td>${s.desc}</td>
+    </tr>`).join('');
+
+  // Add 401k loan if present
+  const k401Loan = waterfall.sources.find(s => s.is401kLoan);
+  const k401Row = k401Loan ? `
+    <tr>
+      <td><strong>${k401Loan.name}</strong></td>
+      <td>Up to ${fmt(k401Loan.grossAmount)}</td>
+      <td class="txt-g">$0 if repaid</td>
+      <td>Up to ${fmt(k401Loan.netAmount)}</td>
+      <td>Job-change risk: balance due at next tax deadline if you leave employer</td>
+    </tr>` : '';
+
+  // Add 401k withdrawal warning
+  const withdrawalRow = `
+    <tr style="background:var(--rose-pale);">
+      <td><strong>401(k) Withdrawal</strong></td>
+      <td>Any amount</td>
+      <td class="txt-r">~34% (penalty + tax)</td>
+      <td>~66 cents on dollar</td>
+      <td><strong>Avoid entirely — no first-time homebuyer exception for 401(k)</strong></td>
+    </tr>`;
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 06</div>
+      <h2>Tax Consequence & Risk Summary</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">A complete tax consequence table for every asset being liquidated — estimated tax cost, net available, and the key risk for each source.</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Asset Source</th>
+            <th>Gross Amount</th>
+            <th>Est. Tax Cost</th>
+            <th>Net Available</th>
+            <th>Key Risk / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+          ${k401Row}
+          ${withdrawalRow}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderProcess() {
+  document.getElementById('report-process').innerHTML = `
+    <div class="section">
+      <div class="section-label">How It Works</div>
+      <h2>How This Analysis Was Built</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">This report was generated using your specific financial inputs combined with current tax data, local program rules, and standard mortgage assumptions.</p>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-icon">📋</div>
+          <h4>Your Inputs</h4>
+          <p>The intake form collected your income structure, asset types and values, credit score, target price, and city. Every field maps directly to a section of this analysis.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">⚙️</div>
+          <h4>Calculation Engine</h4>
+          <p>Using 2026 federal and local tax brackets, program eligibility rules, and standard amortization math, every scenario is modeled — loan types, asset sequencing, down payment options, closing costs, and monthly budget.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">📄</div>
+          <h4>Your Report</h4>
+          <p>This personalized report gives you pre-approval-quality financial clarity. Use the Print/PDF button to save a copy, and bring it to your lender appointments and CPA consultation.</p>
+        </div>
+      </div>
+      <div class="callout co-warn" style="margin-top:28px;">
+        <div class="co-icon">⚖️</div>
+        <div>
+          <div class="co-title">Important Note</div>
+          <div class="co-body">This is an educational financial analysis tool — not financial advice, tax advice, or mortgage origination. All estimates use published 2026 IRS rates and standard assumptions. Please consult a licensed CPA and mortgage professional before executing any transactions.</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderActionPlan(inputs, waterfall) {
+  const el = document.getElementById('report-action');
+  const steps = [];
+
+  // Dynamic action items based on what's relevant
+  if (waterfall.sources.some(s => s.name.includes('Brokerage') || s.name.includes('Crypto'))) {
+    steps.push({
+      title: 'Pull Cost Basis Reports from Every Account',
+      desc: 'Before selling anything, download unrealized gain/loss reports from every brokerage and crypto exchange. Short-term vs. long-term holding period is the single biggest variable in total tax cost.'
+    });
+  }
+
+  steps.push({
+    title: 'Get Pre-Approval from 3+ Lenders in a 14-Day Window',
+    desc: 'All mortgage inquiries within 14–45 days count as a single credit pull. Rate-shopping across lenders can save tens of thousands over the loan life.'
+  });
+
+  if (waterfall.sources.some(s => s.is401kLoan)) {
+    steps.push({
+      title: 'Confirm 401(k) Loan Availability with Plan Administrator',
+      desc: 'Verify with HR: maximum loan amount, repayment term for primary residence, current interest rate, and what happens if you change jobs.'
+    });
+  }
+
+  if (waterfall.sources.some(s => s.name.includes('Brokerage'))) {
+    steps.push({
+      title: 'Tax-Loss Harvest Before Selling Winners',
+      desc: 'If any brokerage positions are at a loss, sell those first. Every dollar of realized loss offsets a dollar of capital gains — directly reducing your tax bill.'
+    });
+  }
+
+  steps.push({
+    title: 'Consult a CPA Before Executing Any Liquidation',
+    desc: 'This report provides the framework — a CPA provides precise numbers. Given simultaneous liquidation across multiple asset types, a single CPA session is worth the cost to confirm timing and sequencing.'
+  });
+
+  steps.push({
+    title: 'Apply for Homestead Exemption After Closing',
+    desc: 'File the Homestead Exemption application (deadline: December 1 annually). This reduces your assessed value by $100,000, saving approximately $1,399/year in property taxes.'
+  });
+
+  const stepsHTML = steps.map((s, i) => `
+    <li class="step">
+      <div class="step-n">${i + 1}</div>
+      <div>
+        <h4>${s.title}</h4>
+        <p>${s.desc}</p>
+      </div>
+    </li>`).join('');
+
+  el.innerHTML = `
+    <div class="section">
+      <div class="section-label">Section 08</div>
+      <h2>Your Personalized Action Plan</h2>
+      <div class="section-divider"></div>
+      <p class="section-lead">A prioritized checklist to move you toward closing with clarity and confidence.</p>
+      <ol class="steps">${stepsHTML}</ol>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// ORCHESTRATION
+// ═══════════════════════════════════════════════════════════
+
+function generateReport(inputs) {
+  const city = CITY_CONFIGS[inputs.home_city];
+  if (!city) { alert('Please select a supported city.'); return; }
+
+  const takeHome = calcTakeHome(inputs, city);
+  const loanRec = calcLoanRecommendation(inputs, city);
+  const waterfall = calcWaterfall(inputs, takeHome);
+  const scenarios = calcDownPaymentScenarios(inputs, waterfall, city, takeHome);
+
+  let roommate = null;
+  const bestScenario = scenarios.find(s => s.isBest) || scenarios[1];
+  if (inputs.scenario_roommate) {
+    roommate = calcRoommateIncome(inputs, city, bestScenario, takeHome);
+  }
+
+  // Debug output
+  console.log('=== CALCULATION RESULTS ===');
+  console.log('Take-Home:', { monthly: fmt(takeHome.monthlyNet), biweekly: fmt(takeHome.biweeklyNet), annual: fmt(takeHome.annualNet) });
+  console.log('Waterfall:', { totalNet: fmt(waterfall.totalNet), totalTax: fmt(waterfall.totalTax) });
+  console.log('Scenarios:', scenarios.map(s => ({ pct: s.pct, housing: fmtPct(s.housingPct), postCash: fmt(s.postClosingCash) })));
+  if (roommate) console.log('Roommate:', { monthlyNet: fmt(roommate.monthlyNet) });
+
+  // Render all sections
+  renderHero(inputs, city);
+  renderAlert(inputs, waterfall, scenarios, city);
+  renderLoanSection(inputs, loanRec, city);
+  renderWaterfall(waterfall, scenarios);
+  renderScenarios(scenarios, inputs, roommate);
+  renderClosingCosts(inputs, scenarios, city);
+  renderMonthlyBudget(inputs, scenarios, takeHome, city, roommate);
+  renderTaxTable(waterfall);
+  renderProcess();
+  renderActionPlan(inputs, waterfall);
+
+  // Show report
+  document.body.classList.add('report-visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function handleSubmit() {
+  const { valid, errors, inputs } = validateForm();
+
+  if (!valid) {
+    // Scroll to first error
+    const firstError = document.querySelector('.field.has-error');
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  generateReport(inputs);
+}
+
+function showForm() {
+  document.body.classList.remove('report-visible');
+  window.scrollTo({ top: document.querySelector('.intake-section').offsetTop - 20, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
