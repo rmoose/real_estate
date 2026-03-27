@@ -712,6 +712,11 @@
           <input type="text" name="dp_reserve" placeholder="e.g. $10,000 — I want at least this left over">
           <span class="hint">We'll flag any scenario that falls below this threshold</span>
         </div>
+        <div class="field">
+          <label>Monthly Housing Budget Target <span class="opt">(optional)</span></label>
+          <input type="text" name="dp_monthly_target" placeholder="e.g. $2,500">
+          <span class="hint">Max total monthly housing costs (mortgage + taxes + insurance) — we'll flag scenarios that exceed this</span>
+        </div>
         <div class="field full">
           <label>Additional Scenarios to Model <span class="opt">(optional)</span></label>
           <div class="check-group">
@@ -1325,12 +1330,18 @@ function calcDownPaymentScenarios(inputs, waterfall, city, takeHome) {
     const postClosingCash = waterfall.totalNet - totalCashNeeded;
 
     // Monthly budget for this scenario
+    // Full rate = conservative year-1 estimate (before Homestead Exemption is approved)
+    const propTaxMonthlyFull = price * city.propertyTaxRate / 12;
     const propTaxMonthly = Math.max(0, (price - city.homesteadExemption)) * city.propertyTaxRate / 12;
     const insuranceMonthly = price * TAX.homeInsuranceRate / 12;
     const k401LoanPayment = needs401kLoan > 0 ? calcMortgagePayment(needs401kLoan, 0.065, 10) : 0;
 
-    const totalHousing = monthlyPI + propTaxMonthly + insuranceMonthly + monthlyPMI + k401LoanPayment;
+    // Use full-rate property tax for year-1 housing cost (conservative/honest)
+    const totalHousing = monthlyPI + propTaxMonthlyFull + insuranceMonthly + monthlyPMI + k401LoanPayment;
     const housingPct = totalHousing / takeHome.monthlyNet;
+
+    const monthlyGoal = inputs.dp_monthly_target || 0;
+    const exceedsMonthlyGoal = monthlyGoal > 0 && totalHousing > monthlyGoal;
 
     let verdict = '';
     let verdictClass = '';
@@ -1338,14 +1349,15 @@ function calcDownPaymentScenarios(inputs, waterfall, city, takeHome) {
     else if (housingPct <= 0.36) { verdict = 'Manageable'; verdictClass = 'txt-g'; }
     else if (housingPct <= 0.43) { verdict = 'Stretched — tight year 1'; verdictClass = 'txt-y'; }
     else { verdict = 'Caution — housing exceeds 43% of take-home (most lenders\' DTI ceiling)'; verdictClass = 'txt-r'; }
+    if (exceedsMonthlyGoal) { verdict += ' · over ' + fmt(monthlyGoal) + ' goal'; verdictClass = 'txt-r'; }
 
     const belowReserve = userReserve > 0 && postClosingCash < userReserve;
 
     scenarios.push({
       pct, downAmount, loanAmount, monthlyPI, pmiRate, monthlyPMI,
       closing, totalCashNeeded, postClosingCash, needs401kLoan, k401LoanPayment,
-      propTaxMonthly, insuranceMonthly, totalHousing, housingPct,
-      verdict, verdictClass, belowReserve
+      propTaxMonthlyFull, propTaxMonthly, insuranceMonthly, totalHousing, housingPct,
+      verdict, verdictClass, belowReserve, exceedsMonthlyGoal
     });
   }
 
@@ -1446,6 +1458,7 @@ function collectFormData() {
 
     dp_target: getRadio('dp_target'),
     dp_reserve: parseMoney(get('dp_reserve')),
+    dp_monthly_target: parseMoney(get('dp_monthly_target')),
     scenario_roommate: get('scenario_roommate'),
 
     tax_filing: get('tax_filing'),
@@ -1645,16 +1658,19 @@ function renderWaterfall(waterfall, scenarios) {
 function renderScenarios(scenarios, inputs, roommate) {
   const el = document.getElementById('report-scenarios');
 
+  const monthlyGoal = inputs.dp_monthly_target || 0;
+
   const rows = scenarios.map((s, i) => {
     const label = Math.round(s.pct * 100) + '% Down' + (s.isBest ? ' ⭐' : '');
+    const monthlyClass = s.exceedsMonthlyGoal ? 'txt-r' : s.housingPct <= 0.36 ? 'txt-g' : 'txt-y';
     return `
       <tr class="${s.isBest ? 'scenario-best' : ''}" ${i === 0 && !s.isBest ? 'style="background:var(--cream);"' : ''}>
         <td><strong>${label}</strong></td>
         <td>${fmt(s.downAmount)}</td>
         <td>${fmt(s.loanAmount)}</td>
+        <td><span class="${monthlyClass}"><strong>${fmt(s.totalHousing)}/mo</strong></span></td>
         <td>${s.monthlyPMI > 0 ? '<span class="txt-y">' + fmt(s.monthlyPMI) + '/mo</span>' : '<span class="txt-g">$0</span>'}</td>
         <td><span class="${s.postClosingCash > 20000 ? 'txt-g' : s.postClosingCash > 5000 ? 'txt-y' : 'txt-r'}">${fmt(s.postClosingCash)}</span></td>
-        <td>${s.needs401kLoan > 0 ? '<span class="txt-y">' + fmt(s.needs401kLoan) + '</span>' : '<span class="txt-g">None</span>'}</td>
         <td><span class="${s.verdictClass}">${s.verdict}</span></td>
       </tr>`;
   }).join('');
@@ -1669,6 +1685,7 @@ function renderScenarios(scenarios, inputs, roommate) {
         <td><strong>${Math.round(bestS.pct * 100)}% + Roommate 🏠</strong></td>
         <td>${fmt(bestS.downAmount)}</td>
         <td>${fmt(bestS.loanAmount)}</td>
+        <td><span class="txt-g"><strong>${fmt(bestS.totalHousing - roommate.monthlyNet)}/mo</strong></span></td>
         <td>${bestS.monthlyPMI > 0 ? '<span class="txt-y">' + fmt(bestS.monthlyPMI) + '/mo</span>' : '<span class="txt-g">$0</span>'}</td>
         <td><span class="txt-g">${fmt(bestS.postClosingCash)}</span></td>
         <td>${bestS.needs401kLoan > 0 ? fmt(bestS.needs401kLoan) : '<span class="txt-g">None</span>'}</td>
@@ -1697,6 +1714,7 @@ function renderScenarios(scenarios, inputs, roommate) {
             <th>Scenario</th>
             <th>Down Payment</th>
             <th>Loan Amount</th>
+            <th>Total Monthly${monthlyGoal > 0 ? ' (goal: ' + fmt(monthlyGoal) + ')' : ''}</th>
             <th>Monthly PMI</th>
             <th>Post-Closing Cash</th>
             <th>401(k) Loan</th>
@@ -1798,12 +1816,17 @@ function renderMonthlyBudget(inputs, scenarios, takeHome, city, roommate) {
         <div class="final-title">Monthly Budget — ${Math.round(bestS.pct * 100)}% Down Scenario${roommateNet > 0 ? ' + Roommate' : ''}</div>
         <div class="final-row"><div class="final-label">Monthly take-home (salary only)</div><div class="final-val">${fmt(takeHome.monthlyNet)}</div></div>
         <div class="final-row"><div class="final-label">Mortgage P&I (${fmtPct2(TAX.defaultMortgageRate)}, 30yr fixed)</div><div class="final-val red">-${fmt(bestS.monthlyPI)}</div></div>
-        <div class="final-row"><div class="final-label">Property tax (net of Homestead Exemption)</div><div class="final-val red">-${fmt(bestS.propTaxMonthly)}</div></div>
+        <div class="final-row"><div class="final-label">Property tax — Year 1 full rate (~${fmt(bestS.propTaxMonthlyFull * 12)}/yr)</div><div class="final-val red">-${fmt(bestS.propTaxMonthlyFull)}/mo</div></div>
+        <div class="final-row"><div class="final-label" style="padding-left:14px;font-style:italic;">→ After Homestead Exemption (~${fmt(bestS.propTaxMonthly * 12)}/yr)</div><div class="final-val" style="color:#7dd4d1;">-${fmt(bestS.propTaxMonthly)}/mo</div></div>
         <div class="final-row"><div class="final-label">Homeowners insurance</div><div class="final-val red">-${fmt(bestS.insuranceMonthly)}</div></div>
         ${bestS.monthlyPMI > 0 ? `<div class="final-row"><div class="final-label">PMI (cancels at 80% LTV)</div><div class="final-val red">-${fmt(bestS.monthlyPMI)}</div></div>` : ''}
         ${bestS.k401LoanPayment > 0 ? `<div class="final-row"><div class="final-label">401(k) loan repayment</div><div class="final-val red">-${fmt(bestS.k401LoanPayment)}</div></div>` : ''}
-        <div class="final-row final-sep"><div class="final-label"><strong>Total housing obligation</strong></div><div class="final-val gold">${fmt(bestS.totalHousing)}/mo (${fmtPct(bestS.housingPct)} of take-home)</div></div>
-        <div class="final-row" style="margin-top:16px;"><div class="final-label">Remaining after housing</div><div class="final-val green">${fmt(remainingAfterHousing)}</div></div>
+        <div class="final-row final-sep"><div class="final-label"><strong>Total housing obligation (year 1)</strong></div><div class="final-val gold">${fmt(bestS.totalHousing)}/mo (${fmtPct(bestS.housingPct)} of take-home)</div></div>
+        ${inputs.dp_monthly_target > 0 ? `<div class="final-row"><div class="final-label">vs. your monthly goal</div><div class="final-val ${bestS.exceedsMonthlyGoal ? 'red' : 'green'}">${bestS.exceedsMonthlyGoal ? fmt(bestS.totalHousing - inputs.dp_monthly_target) + ' over ' + fmt(inputs.dp_monthly_target) : fmt(inputs.dp_monthly_target - bestS.totalHousing) + ' under ' + fmt(inputs.dp_monthly_target)}</div></div>` : ''}
+        <div style="margin:14px 0 18px; background:rgba(13,115,119,0.08); border-left:3px solid rgba(125,212,209,0.5); border-radius:0 8px 8px 0; padding:10px 14px; font-size:12.5px; color:rgba(255,255,255,0.5); line-height:1.6;">
+          💡 <strong style="color:#7dd4d1;">Homestead Exemption:</strong> After applying, your property tax drops to ~${fmt(bestS.propTaxMonthly)}/mo (~${fmt((bestS.propTaxMonthlyFull - bestS.propTaxMonthly) * 12)}/yr savings). Apply by December 1 — savings begin the following tax year.
+        </div>
+        <div class="final-row" style="margin-top:4px;"><div class="final-label">Remaining after housing</div><div class="final-val green">${fmt(remainingAfterHousing)}</div></div>
         <div class="final-row"><div class="final-label">Living expenses (utilities, food, transport, misc)</div><div class="final-val red">-${fmt(totalLiving)}</div></div>
         ${debtPayments > 0 ? `<div class="final-row"><div class="final-label">Existing debt payments</div><div class="final-val red">-${fmt(debtPayments)}</div></div>` : ''}
         <div class="final-row"><div class="final-label">Home repair reserve (1% rule)</div><div class="final-val red">-${fmt(repairReserve)}</div></div>
